@@ -1,0 +1,355 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+Time travels too
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E03 · Time and the network:
+bundles, timetags and patterns
+
+3
+00:00:26.300 --> 00:00:27.350
+This week
+
+4
+00:00:27.400 --> 00:00:30.457
+1 · Build a bundle with
+a timetag and explain
+
+5
+00:00:30.497 --> 00:00:33.250
+its structure (#bundle, timetag, sizes).
+
+6
+00:00:33.300 --> 00:00:37.950
+2 · Convert between Unix
+time and 64-bit NTP timetag.
+
+7
+00:00:38.000 --> 00:00:41.842
+3 · Write patterns with ?, *, [ ], [! ],
+
+8
+00:00:41.882 --> 00:00:46.250
+{ } and // that reach
+only where they should.
+
+9
+00:00:46.300 --> 00:00:50.550
+4 · Design a coherent
+namespace for a project.
+
+10
+00:00:50.600 --> 00:00:56.167
+5 · Choose the transport (UDP,
+TCP/SLIP, WebSocket) for each case.
+
+11
+00:00:56.817 --> 00:00:59.217
+The explanation
+
+12
+00:00:59.617 --> 00:01:00.937
+1 · The bundle
+
+13
+00:01:01.017 --> 00:01:04.407
+A bundle starts with the string #bundle,
+
+14
+00:01:04.447 --> 00:01:11.182
+followed by an 8-byte timetag and then
+each element preceded by its int32 size.
+
+15
+00:01:11.222 --> 00:01:14.784
+Elements can be messages or other bundles.
+
+16
+00:01:14.824 --> 00:01:18.987
+Everything inside is
+applied at once, atomically:
+
+17
+00:01:19.027 --> 00:01:23.400
+the filter and the note
+change at the same instant.
+
+18
+00:01:25.000 --> 00:01:30.607
+In 3D: A bundle waits for its
+timetag and delivers its three
+
+19
+00:01:30.647 --> 00:01:36.200
+messages at the same instant;
+loose ones arrive with jitter
+
+20
+00:01:36.700 --> 00:01:38.020
+2 · The NTP timetag
+
+21
+00:01:38.100 --> 00:01:44.138
+The timetag uses the NTP format: 32
+bits of seconds since 1 January 1900 and
+
+22
+00:01:44.178 --> 00:01:49.895
+32 bits of fraction of a second (2³²
+parts, about 233 picoseconds each).
+
+23
+00:01:49.935 --> 00:01:55.093
+To convert from Unix time (since
+1970) add 2,208,988,800 seconds.
+
+24
+00:01:55.133 --> 00:01:59.692
+The special value 0x0000000000000001
+means “immediately”.
+
+25
+00:02:00.992 --> 00:02:02.312
+3 · Why the timetag
+
+26
+00:02:02.392 --> 00:02:05.661
+The network doesn't deliver
+at regular intervals:
+
+27
+00:02:05.701 --> 00:02:09.241
+each packet takes a slightly
+different time (jitter).
+
+28
+00:02:09.281 --> 00:02:13.698
+If a sequencer sends loose messages,
+the rhythm arrives distorted.
+
+29
+00:02:13.738 --> 00:02:18.290
+If it sends bundles with a forward
+timetag, for example now + 50 ms,
+
+30
+00:02:18.330 --> 00:02:22.342
+the receiver holds them and
+runs them at the marked instant:
+
+31
+00:02:22.382 --> 00:02:25.989
+the jitter disappears in
+exchange for a fixed latency.
+
+32
+00:02:26.029 --> 00:02:29.609
+SuperCollider does exactly
+this with s.latency = 0.2.
+
+33
+00:02:30.908 --> 00:02:32.228
+4 · Address patterns
+
+34
+00:02:32.308 --> 00:02:38.028
+The address of an incoming message
+can be a pattern: ? is one character,
+
+35
+00:02:38.068 --> 00:02:44.028
+* is any string within a segment,
+[abc] and [a-z] one character in the set,
+
+36
+00:02:44.068 --> 00:02:48.348
+[!abc] one not in it, and
+{freq,amp} any of the words.
+
+37
+00:02:48.388 --> 00:02:52.988
+The receiver matches the pattern
+against its namespace and
+
+38
+00:02:53.028 --> 00:02:57.108
+delivers the message to
+every address that matches.
+
+39
+00:02:58.708 --> 00:03:07.908
+In real time: IanniX: a rose of packets,
+every petal is a message in time
+
+40
+00:03:08.408 --> 00:03:09.728
+5 · The branch wildcard: //
+
+41
+00:03:09.808 --> 00:03:15.185
+OSC 1.1 adds // (from XPath): it matches
+any number of intermediate segments.
+
+42
+00:03:15.225 --> 00:03:19.687
+//alpha reaches /tspm/bci/banda/alpha
+and /tspm/datos/eeg/alpha.
+
+43
+00:03:19.727 --> 00:03:23.063
+It's handy, but not every
+library implements it;
+
+44
+00:03:23.103 --> 00:03:27.816
+in this course it works in the C++
+core, on the web and in osc_min.
+
+45
+00:03:29.417 --> 00:03:34.022
+In 3D: The /tspm namespace
+as a constellation:
+
+46
+00:03:34.062 --> 00:03:39.617
+the pattern /tspm/synth/*/freq
+lights only what matches
+
+47
+00:03:40.117 --> 00:03:41.437
+6 · Designing the namespace
+
+48
+00:03:41.517 --> 00:03:47.177
+A good namespace goes from general to
+specific (project, module, instance,
+
+49
+00:03:47.217 --> 00:03:53.416
+parameter), uses lowercase without spaces
+or accents, keeps numbers for instances
+
+50
+00:03:53.456 --> 00:03:58.885
+(/voice/1) and doesn't mix units:
+if /freq is in Hz, it's always in Hz.
+
+51
+00:03:58.925 --> 00:04:04.317
+Document it in a table with types
+and ranges, like the course's § 4.1.
+
+52
+00:04:05.617 --> 00:04:06.937
+7 · UDP, TCP with SLIP, WebSocket
+
+53
+00:04:07.017 --> 00:04:12.195
+UDP is the typical transport:
+each packet is a message or a bundle,
+
+54
+00:04:12.235 --> 00:04:18.036
+connectionless and without guarantees;
+if one is lost, the next carries on.
+
+55
+00:04:18.076 --> 00:04:22.553
+TCP guarantees delivery and
+order, but it's a byte stream:
+
+56
+00:04:22.593 --> 00:04:26.291
+you must mark where each
+packet starts and ends,
+
+57
+00:04:26.331 --> 00:04:30.341
+with a size prefix (OSC
+1.0) or with SLIP (OSC 1.1).
+
+58
+00:04:30.381 --> 00:04:34.468
+A loss in TCP stalls everything
+until retransmission.
+
+59
+00:04:34.508 --> 00:04:39.025
+The browser can't use UDP:
+it uses WebSocket and a bridge.
+
+60
+00:04:40.625 --> 00:04:45.284
+In 3D: UDP: loose packets, one gets lost.
+
+61
+00:04:45.324 --> 00:04:50.825
+TCP with SLIP: a continuous,
+acknowledged stream
+
+62
+00:04:51.525 --> 00:04:53.925
+To sum up
+
+63
+00:04:54.425 --> 00:04:55.575
+What you saw
+
+64
+00:04:55.625 --> 00:04:57.603
+The bundle · The NTP timetag
+
+65
+00:04:57.643 --> 00:05:00.054
+Why the timetag · Address patterns
+
+66
+00:05:00.094 --> 00:05:03.586
+The branch wildcard:
+// · Designing the namespace
+
+67
+00:05:03.626 --> 00:05:05.717
+UDP, TCP with SLIP, WebSocket
+
+68
+00:05:06.317 --> 00:05:07.917
+Product of the week:
+Namespace and on-time bundle
+
+69
+00:05:08.017 --> 00:05:14.127
+Design a project's namespace (at least
+12 /tspm/… addresses with documented
+
+70
+00:05:14.167 --> 00:05:20.032
+types and ranges) and leave the full
+space written in the addresses lab.
+
+71
+00:05:20.072 --> 00:05:24.132
+Hand in on Moodle the table
+and the monitor output
+
+72
+00:05:24.172 --> 00:05:27.577
+with a +500 ms bundle that sounds on time.
+
+73
+00:05:27.617 --> 00:05:29.367
+✓ At least 12 valid, distinct
+addresses starting with /tspm/.
+
+74
+00:05:29.417 --> 00:05:33.633
+Next video: OSC-P03 · A bundle
+that sounds on time and a namespace
+
+75
+00:05:34.733 --> 00:05:45.133
+Next: Week 4 · Sonifying:
+from data to parameter

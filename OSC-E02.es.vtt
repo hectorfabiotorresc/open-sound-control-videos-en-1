@@ -1,0 +1,374 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+Todo cabe en cuatro bytes
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E02 · Dentro de un mensaje:
+bytes, relleno y tipos
+
+3
+00:00:26.300 --> 00:00:27.350
+En esta semana
+
+4
+00:00:27.400 --> 00:00:32.050
+1 · Calcular el relleno a
+4 bytes de una cadena OSC.
+
+5
+00:00:32.100 --> 00:00:36.750
+2 · Escribir en hexadecimal enteros,
+flotantes, cadenas y booleanos de OSC.
+
+6
+00:00:36.800 --> 00:00:42.250
+3 · Distinguir int32 de float32 y
+explicar por qué importa al receptor.
+
+7
+00:00:42.300 --> 00:00:47.350
+4 · Decodificar un paquete y detectar
+errores de alineación y de etiqueta.
+
+8
+00:00:47.400 --> 00:00:53.750
+5 · Verificar los bytes con Wireshark
+o con el decodificador del laboratorio.
+
+9
+00:00:54.400 --> 00:00:56.800
+La explicación
+
+10
+00:00:57.200 --> 00:00:58.520
+1 · Todo en bloques de 4
+
+11
+00:00:58.600 --> 00:01:02.115
+En OSC todo mide un múltiplo de 4 bytes.
+
+12
+00:01:02.155 --> 00:01:04.869
+Una cadena se escribe en ASCII,
+
+13
+00:01:04.909 --> 00:01:09.046
+se le agrega al menos un
+byte cero y se rellena
+
+14
+00:01:09.086 --> 00:01:12.245
+con ceros hasta completar el bloque.
+
+15
+00:01:12.285 --> 00:01:17.044
+«/a» son 2 letras: con el
+cero son 3 y se rellena a 4.
+
+16
+00:01:17.084 --> 00:01:21.043
+«/tspm» son 5: con el
+cero 6, se rellena a 8.
+
+17
+00:01:21.083 --> 00:01:24.864
+Si la cadena ya mide 4,
+el cero obligatorio
+
+18
+00:01:24.904 --> 00:01:28.192
+abre un bloque nuevo: «/abc» ocupa 8.
+
+19
+00:01:29.792 --> 00:01:37.056
+En 3D: /tspm/synth/a/freq ,f 440.0 por
+dentro: dirección, etiqueta de tipo,
+
+20
+00:01:37.096 --> 00:01:40.992
+el float32 43 dc 00 00 y el relleno nulo
+
+21
+00:01:41.492 --> 00:01:42.812
+2 · La etiqueta de tipos
+
+22
+00:01:42.892 --> 00:01:47.129
+Después de la dirección
+va una cadena que empieza
+
+23
+00:01:47.169 --> 00:01:50.707
+por coma y tiene una letra por argumento.
+
+24
+00:01:50.747 --> 00:01:55.245
+Es también una cadena OSC,
+con su cero y su relleno.
+
+25
+00:01:55.285 --> 00:02:01.093
+Los tipos básicos de 1.0 son i, f,
+s y b; los demás son opcionales,
+
+26
+00:02:01.133 --> 00:02:06.067
+y en 1.1 se recomiendan T, F,
+N e I, que no llevan datos:
+
+27
+00:02:06.107 --> 00:02:08.900
+el valor está en la letra misma.
+
+28
+00:02:10.500 --> 00:02:15.330
+En 3D: El espacio de nombres
+/tspm como constelación:
+
+29
+00:02:15.370 --> 00:02:20.700
+el patrón /tspm/synth/*/freq
+enciende solo lo que coincide
+
+30
+00:02:21.200 --> 00:02:22.520
+3 · Big-endian y coma flotante
+
+31
+00:02:22.600 --> 00:02:28.414
+Los números van en big-endian:
+el byte más significativo primero.
+
+32
+00:02:28.454 --> 00:02:30.845
+El 1 entero es 00 00 00 01.
+
+33
+00:02:30.885 --> 00:02:38.410
+Un flotante usa el formato IEEE 754: 1 bit
+de signo, 8 de exponente y 23 de mantisa.
+
+34
+00:02:38.450 --> 00:02:42.193
+1.0 es 3f 80 00 00 y 440.0 es 43 dc 00 00.
+
+35
+00:02:42.233 --> 00:02:47.236
+Si un receptor lee como entero
+los bytes de un flotante,
+
+36
+00:02:47.276 --> 00:02:50.608
+el 1.0 se convierte en 1 065 353 216.
+
+37
+00:02:51.908 --> 00:02:53.228
+4 · Una cadena como argumento
+
+38
+00:02:53.308 --> 00:02:59.293
+Este es /tspm/mapeo/1 con la cadena
+"exp": la dirección ocupa 16 bytes,
+
+39
+00:02:59.333 --> 00:03:05.234
+la etiqueta ,s ocupa 4 y "exp" (3
+letras más el cero) cabe justo en 4.
+
+40
+00:03:05.274 --> 00:03:08.034
+En total 24 bytes, múltiplo de 4.
+
+41
+00:03:08.074 --> 00:03:12.617
+El receptor sabe dónde termina
+cada parte porque busca
+
+42
+00:03:12.657 --> 00:03:16.900
+el primer cero y salta al
+siguiente múltiplo de 4.
+
+43
+00:03:18.500 --> 00:03:27.700
+En tiempo real: TouchDesigner: un reactor
+de luz que late con cada paquete UDP
+
+44
+00:03:28.200 --> 00:03:29.520
+5 · Tipos sin datos
+
+45
+00:03:29.600 --> 00:03:32.990
+OSC 1.1 recomienda T
+(verdadero), F (falso),
+
+46
+00:03:33.030 --> 00:03:35.640
+N (nulo) e I (impulso, un «bang»).
+
+47
+00:03:35.680 --> 00:03:37.589
+No ocupan bytes de datos:
+
+48
+00:03:37.629 --> 00:03:42.889
+el mensaje /t con true false es
+solo la dirección y la etiqueta ,TF.
+
+49
+00:03:42.929 --> 00:03:46.397
+Son útiles para
+interruptores y disparadores;
+
+50
+00:03:46.437 --> 00:03:51.192
+si el receptor es antiguo y no
+los conoce, usa enteros 0 y 1.
+
+51
+00:03:52.492 --> 00:03:53.812
+6 · Los errores más comunes
+
+52
+00:03:53.892 --> 00:03:58.287
+Un paquete que no mide múltiplo
+de 4, una cadena sin su cero,
+
+53
+00:03:58.327 --> 00:04:04.030
+una etiqueta sin coma o con más letras
+que argumentos: el receptor lo descarta.
+
+54
+00:04:04.070 --> 00:04:08.755
+Y el error silencioso: enviar 440
+(entero) donde se espera 440.0.
+
+55
+00:04:08.795 --> 00:04:11.445
+Pure Data y SuperCollider convierten,
+
+56
+00:04:11.485 --> 00:04:15.484
+pero JUCE con getFloat32()
+sobre un int lanza un error.
+
+57
+00:04:17.083 --> 00:04:22.713
+En tiempo real: IanniX:
+una partitura hecha de datos;
+
+58
+00:04:22.753 --> 00:04:26.283
+cada curva es una serie que suena
+
+59
+00:04:26.783 --> 00:04:28.103
+7 · Verificar con Wireshark
+
+60
+00:04:28.183 --> 00:04:33.313
+Wireshark captura los paquetes
+UDP de la interfaz de bucle local
+
+61
+00:04:33.353 --> 00:04:38.241
+(lo0 en macOS) y trae un disector
+de OSC: con el filtro «osc»
+
+62
+00:04:38.281 --> 00:04:42.280
+o «udp.port == 9002» ves
+cada mensaje y sus bytes.
+
+63
+00:04:42.320 --> 00:04:48.015
+Si en Ajustes → Protocolos → OSC
+agregas el puerto, lo decodifica solo.
+
+64
+00:04:48.055 --> 00:04:52.983
+Es la prueba definitiva de lo
+que realmente salió por la red.
+
+65
+00:04:54.483 --> 00:04:56.883
+En resumen
+
+66
+00:04:57.383 --> 00:04:58.533
+Lo que viste
+
+67
+00:04:58.583 --> 00:05:01.197
+Todo en bloques de 4
+· La etiqueta de tipos
+
+68
+00:05:01.237 --> 00:05:04.529
+Big-endian y coma flotante
+· Una cadena como argumento
+
+69
+00:05:04.569 --> 00:05:07.060
+Tipos sin datos · Los errores más comunes
+
+70
+00:05:07.100 --> 00:05:08.675
+Verificar con Wireshark
+
+71
+00:05:09.275 --> 00:05:10.875
+Producto de la semana:
+Cinco mensajes a mano
+
+72
+00:05:10.975 --> 00:05:13.797
+Escribe a mano y verifica
+5 mensajes: int32,
+
+73
+00:05:13.837 --> 00:05:16.334
+float32, string, blob y verdadero/falso
+
+74
+00:05:16.374 --> 00:05:20.368
+(los cuatro primeros con el
+laboratorio, el blob con osc_min).
+
+75
+00:05:20.408 --> 00:05:24.141
+En la plataforma deja escrito
+a mano /tspm/synth/a/gate 1.
+
+76
+00:05:24.181 --> 00:05:27.068
+Entrega en Moodle una
+tabla con cada mensaje,
+
+77
+00:05:27.108 --> 00:05:29.735
+su hexadecimal y la captura de Wireshark.
+
+78
+00:05:29.775 --> 00:05:31.525
+✓ Escribir a mano, en hexadecimal,
+los bytes de /tspm/synth/a/gate 1.
+
+79
+00:05:31.575 --> 00:05:33.756
+Siguiente video:
+OSC-P02 · Construir y leer
+
+80
+00:05:33.796 --> 00:05:35.758
+mensajes en hexadecimal y en Wireshark
+
+81
+00:05:36.858 --> 00:05:47.258
+Siguiente: Semana 3 · El tiempo y
+la red: bundles, timetags y patrones

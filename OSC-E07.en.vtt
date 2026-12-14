@@ -1,0 +1,377 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+From byte to object
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E07 · OSC in C++: from byte to object
+
+3
+00:00:26.300 --> 00:00:27.350
+This week
+
+4
+00:00:27.400 --> 00:00:34.450
+1 · Read and build the course's OSC core
+and use oscx to send, listen and measure.
+
+5
+00:00:34.500 --> 00:00:39.150
+2 · Send with juce::OSCSender and receive
+with juce::OSCReceiver and its listeners.
+
+6
+00:00:39.200 --> 00:00:43.450
+3 · Check argument types
+before reading them.
+
+7
+00:00:43.500 --> 00:00:46.553
+4 · Pass values from the
+message thread to the
+
+8
+00:00:46.593 --> 00:00:49.350
+audio thread without locks (std::atomic).
+
+9
+00:00:49.400 --> 00:00:55.333
+5 · Answer /tspm/ping with /tspm/pong
+and measure the round trip.
+
+10
+00:00:55.983 --> 00:00:58.383
+The explanation
+
+11
+00:00:58.783 --> 00:01:00.103
+1 · An OSC core in C++17
+
+12
+00:01:00.183 --> 00:01:04.465
+Before using a library it's
+worth seeing there's no magic.
+
+13
+00:01:04.505 --> 00:01:08.116
+The course core encodes
+a message in a few lines:
+
+14
+00:01:08.156 --> 00:01:11.021
+it writes the address with its padding,
+
+15
+00:01:11.061 --> 00:01:14.374
+the type tag and each
+argument in big-endian.
+
+16
+00:01:14.414 --> 00:01:19.888
+Its tests compare byte by byte with
+vectors computed separately in Python;
+
+17
+00:01:19.928 --> 00:01:22.983
+the web platform passes the same vectors.
+
+18
+00:01:24.283 --> 00:01:25.603
+2 · oscx: the course's pocket knife
+
+19
+00:01:25.683 --> 00:01:30.700
+oscx is the core's command-line
+tool: it shows a message's bytes,
+
+20
+00:01:30.740 --> 00:01:34.123
+decodes hexadecimal,
+tests patterns, listens
+
+21
+00:01:34.163 --> 00:01:37.080
+on a port, sends messages and bundles,
+
+22
+00:01:37.120 --> 00:01:40.347
+answers pings and measures the round trip.
+
+23
+00:01:40.387 --> 00:01:44.900
+It's your monitor and test
+sender when you program in C++.
+
+24
+00:01:46.500 --> 00:01:52.967
+In 3D: /tspm/synth/a/freq ,f
+440.0 inside: address, type tag,
+
+25
+00:01:53.007 --> 00:01:57.700
+the float32 43 dc 00
+00 and the null padding
+
+26
+00:01:58.200 --> 00:01:59.520
+3 · The juce_osc classes
+
+27
+00:01:59.600 --> 00:02:02.113
+JUCE has OSC in the juce_osc module.
+
+28
+00:02:02.153 --> 00:02:07.147
+OSCSender connects to an IP and port
+and sends OSCMessage or OSCBundle.
+
+29
+00:02:07.187 --> 00:02:10.480
+OSCReceiver listens on
+a port in its own thread
+
+30
+00:02:10.520 --> 00:02:13.033
+and hands messages to its listeners.
+
+31
+00:02:13.073 --> 00:02:15.728
+OSCAddressPattern implements patterns;
+
+32
+00:02:15.768 --> 00:02:18.817
+OSCArgument holds each
+value with its type.
+
+33
+00:02:20.417 --> 00:02:29.617
+In real time: TouchDesigner: a reactor
+of light pulsing with every UDP packet
+
+34
+00:02:30.117 --> 00:02:31.437
+4 · Sending
+
+35
+00:02:31.517 --> 00:02:35.359
+Sending is direct: connect once,
+then send with an OSCMessage
+
+36
+00:02:35.399 --> 00:02:39.304
+built with its address and arguments.
+send returns false if it
+
+37
+00:02:39.344 --> 00:02:42.676
+couldn't send (no connection,
+or an invalid message).
+
+38
+00:02:42.716 --> 00:02:45.667
+In JUCE,
+juce::OSCMessage("/tspm/synth/a/freq",
+
+39
+00:02:45.707 --> 00:02:50.734
+440.0f) carries a float32 because 440.0f
+is a float in C++; 440 would be int32.
+
+40
+00:02:52.033 --> 00:02:53.353
+5 · Receiving and checking types
+
+41
+00:02:53.433 --> 00:02:57.668
+The component inherits from
+OSCReceiver::Listener<MessageLoopCallback>
+
+42
+00:02:57.708 --> 00:03:01.516
+and registers for an address.
+oscMessageReceived arrives on the
+
+43
+00:03:01.556 --> 00:03:04.142
+message thread: there
+you may touch the UI.
+
+44
+00:03:04.182 --> 00:03:06.768
+Before reading an argument,
+check its type:
+
+45
+00:03:06.808 --> 00:03:09.639
+getFloat32() on an int32
+triggers an assertion.
+
+46
+00:03:09.679 --> 00:03:11.816
+Accept both types and convert them.
+
+47
+00:03:13.417 --> 00:03:16.182
+In 3D: An OSC network: Pure Data,
+
+48
+00:03:16.222 --> 00:03:19.922
+SuperCollider, JUCE,
+Python, Unity, Blender,
+
+49
+00:03:19.962 --> 00:03:23.617
+IanniX and TouchDesigner
+talk to each other
+
+50
+00:03:24.117 --> 00:03:25.437
+6 · Two threads that
+don't wait for each other
+
+51
+00:03:25.517 --> 00:03:29.305
+The audio thread has a
+few milliseconds to fill
+
+52
+00:03:29.345 --> 00:03:33.051
+each buffer; if it blocks,
+you hear a dropout.
+
+53
+00:03:33.091 --> 00:03:38.101
+That's why processBlock doesn't
+allocate memory, lock a mutex,
+
+54
+00:03:38.141 --> 00:03:41.848
+send over the network
+or print to the console.
+
+55
+00:03:41.888 --> 00:03:46.572
+The receiver (on the message
+thread) writes to std::atomic
+
+56
+00:03:46.612 --> 00:03:49.504
+variables and audio only reads them.
+
+57
+00:03:49.544 --> 00:03:55.205
+With RealtimeCallback the listener
+runs on the network thread: faster,
+
+58
+00:03:55.245 --> 00:03:57.525
+but it mustn't touch the UI.
+
+59
+00:03:59.125 --> 00:04:02.922
+In 3D: The JUCE «OSC Sonificador» plugin:
+
+60
+00:04:02.962 --> 00:04:09.325
+messages turn the knobs and
+/tspm/mapeo/1 granular changes the sound
+
+61
+00:04:09.825 --> 00:04:11.145
+7 · Ping and pong
+
+62
+00:04:11.225 --> 00:04:15.595
+To know whether a node is
+alive and how long it takes,
+
+63
+00:04:15.635 --> 00:04:19.269
+the pair /tspm/ping i
+→ /tspm/pong i is used:
+
+64
+00:04:19.309 --> 00:04:24.251
+whoever gets a ping answers the
+sender with the same integer.
+
+65
+00:04:24.291 --> 00:04:29.069
+The sender measures the time
+between sending and the reply.
+
+66
+00:04:29.109 --> 00:04:35.233
+On a wired LAN it's usually under 1 ms;
+over Wi-Fi, 2 to 20 ms with spikes.
+
+67
+00:04:36.733 --> 00:04:39.133
+To sum up
+
+68
+00:04:39.633 --> 00:04:40.783
+What you saw
+
+69
+00:04:40.833 --> 00:04:43.743
+An OSC core in C++17 · oscx:
+the course's pocket knife
+
+70
+00:04:43.783 --> 00:04:45.381
+The juce_osc classes · Sending
+
+71
+00:04:45.421 --> 00:04:49.369
+Receiving and checking types · Two
+threads that don't wait for each other
+
+72
+00:04:49.409 --> 00:04:50.925
+Ping and pong
+
+73
+00:04:51.525 --> 00:04:53.125
+Product of the week: JUCE
+app that sends and receives
+
+74
+00:04:53.225 --> 00:04:57.790
+Build a JUCE app that sends a
+voice's frequency from a slider,
+
+75
+00:04:57.830 --> 00:05:02.394
+receives /tspm/synth/… on port
+9001 (accepting float and int),
+
+76
+00:05:02.434 --> 00:05:05.513
+answers /tspm/pong and shows what arrives.
+
+77
+00:05:05.553 --> 00:05:10.266
+Leave the frequency message for
+any voice built on the platform.
+
+78
+00:05:10.306 --> 00:05:15.985
+Hand in the code, the oscx escuchar
+screenshot and the oscx ping measurement.
+
+79
+00:05:16.025 --> 00:05:19.575
+✓ Build a message whose address matches
+/tspm/synth/*/freq and the type tag “,f”.
+
+80
+00:05:19.625 --> 00:05:23.842
+Next video: OSC-P07 · Building
+and testing the JUCE app
+
+81
+00:05:24.942 --> 00:05:35.342
+Next: Week 8 · Midterm review

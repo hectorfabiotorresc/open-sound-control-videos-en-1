@@ -1,0 +1,365 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+The studio answers
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E12 · The DAW as an OSC server
+
+3
+00:00:26.300 --> 00:00:27.350
+This week
+
+4
+00:00:27.400 --> 00:00:32.956
+1 · Bring OSC into Logic Pro with the
+OSC Sonificador plugin and the OSC → MIDI
+
+5
+00:00:32.996 --> 00:00:38.450
+bridge, and configure the OSC surface
+of AbletonOSC, DrivenByMoss and Ardour.
+
+6
+00:00:38.500 --> 00:00:44.350
+2 · Send transport, tempo and mix
+messages with each DAW's addresses.
+
+7
+00:00:44.400 --> 00:00:49.450
+3 · Receive the DAW's feedback
+(position, level) to close the loop.
+
+8
+00:00:49.500 --> 00:00:54.846
+4 · Translate the course's space
+to a DAW's with a bridge (OSC
+
+9
+00:00:54.886 --> 00:00:59.750
+→ MIDI or OSC → OSC) or by
+configuring its map (Ardour).
+
+10
+00:00:59.800 --> 00:01:06.542
+5 · Use OSC in shows: QLab
+cues and TouchDesigner visuals.
+
+11
+00:01:07.192 --> 00:01:09.592
+The explanation
+
+12
+00:01:09.992 --> 00:01:11.312
+1 · Each DAW, its own language
+
+13
+00:01:11.392 --> 00:01:15.733
+OSC doesn't define what /play means:
+each program publishes its dictionary,
+
+14
+00:01:15.773 --> 00:01:17.194
+and some don't speak OSC.
+
+15
+00:01:17.234 --> 00:01:21.984
+Logic Pro doesn't accept third-party OSC:
+the course's bridge turns /tspm/daw/play
+
+16
+00:01:22.024 --> 00:01:26.541
+into MMC and /tspm/daw/pista/1/volumen
+into a CC that Logic learns; AbletonOSC
+
+17
+00:01:26.581 --> 00:01:30.864
+uses /live/song/start_playing and
+/live/track/set/volume with the track as
+
+18
+00:01:30.904 --> 00:01:34.252
+an argument; Ardour uses
+/transport_play and /strip/fader.
+
+19
+00:01:34.292 --> 00:01:36.647
+The lab's table brings the five together.
+
+20
+00:01:36.687 --> 00:01:40.192
+Reading that dictionary is the
+first step with any software.
+
+21
+00:01:41.792 --> 00:01:51.992
+In 3D: A mixer driven by OSC: from a
+tablet, /track/N/volume raises the faders
+
+22
+00:01:52.492 --> 00:01:53.812
+2 · Logic Pro: the plugin
+inside, the bridge outside
+
+23
+00:01:53.892 --> 00:01:58.769
+Logic Pro has no open OSC receiver,
+so the course gets in two ways.
+
+24
+00:01:58.809 --> 00:02:04.640
+Inside: the OSC Sonificador plugin (AU)
+on an instrument track listens to OSC on
+
+25
+00:02:04.680 --> 00:02:10.071
+port 9001, so the data sounds inside
+the session and its parameters can be
+
+26
+00:02:10.111 --> 00:02:16.089
+automated. Outside: osc_a_midi.py listens
+to /tspm/daw/… on port 8000 and turns it
+
+27
+00:02:16.129 --> 00:02:21.300
+into MIDI through the IAC Driver:
+MMC for transport and CCs for faders,
+
+28
+00:02:21.340 --> 00:02:26.364
+pan, mute, solo and effects, which
+Logic links with Learn Assignment.
+
+29
+00:02:26.404 --> 00:02:32.275
+It is the translator strategy: the DAW
+doesn't change, the bridge speaks for it.
+
+30
+00:02:33.875 --> 00:02:37.672
+In 3D: The JUCE «OSC Sonificador» plugin:
+
+31
+00:02:37.712 --> 00:02:44.075
+messages turn the knobs and
+/tspm/mapeo/1 granular changes the sound
+
+32
+00:02:44.575 --> 00:02:45.895
+3 · Ableton Live with AbletonOSC
+
+33
+00:02:45.975 --> 00:02:47.671
+Live has no built-in OSC.
+
+34
+00:02:47.711 --> 00:02:52.808
+AbletonOSC (MIT) is a Remote Script
+that exposes almost all of Live's API:
+
+35
+00:02:52.848 --> 00:02:55.655
+it listens on 11000 and replies on 11001.
+
+36
+00:02:55.695 --> 00:03:01.070
+Queries start with /live/…/get and the
+reply comes back with the same address;
+
+37
+00:03:01.110 --> 00:03:05.305
+with /live/…/start_listen you
+receive changes without asking.
+
+38
+00:03:05.345 --> 00:03:07.983
+Tracks and scenes are numbered from 0.
+
+39
+00:03:09.283 --> 00:03:10.603
+4 · Closing the loop
+
+40
+00:03:10.683 --> 00:03:15.124
+Good control is bidirectional:
+the DAW sends position, tempo,
+
+41
+00:03:15.164 --> 00:03:18.282
+track names and meters
+back to the surface.
+
+42
+00:03:18.322 --> 00:03:23.791
+Ardour is the DAW you configure: with
+/set_surface you pick the reply port,
+
+43
+00:03:23.831 --> 00:03:28.492
+the strip bank and what it sends
+back (meters, position, names);
+
+44
+00:03:28.532 --> 00:03:31.283
+AbletonOSC replies on 11001; in Logic,
+
+45
+00:03:31.323 --> 00:03:35.690
+the OSC Sonificador plugin sends
+its state over OSC to 9002.
+
+46
+00:03:35.730 --> 00:03:38.995
+That way a virtual
+motorized fader moves when
+
+47
+00:03:39.035 --> 00:03:41.900
+you automate and there are never jumps.
+
+48
+00:03:43.500 --> 00:03:52.700
+In real time: TouchDesigner as a VJ stage:
+/tspm/mapeo switches visual worlds
+
+49
+00:03:53.200 --> 00:03:54.520
+5 · Data that drives production
+
+50
+00:03:54.600 --> 00:03:59.916
+With OSC, a sonification can drive
+the session: heart rate changes tempo,
+
+51
+00:03:59.956 --> 00:04:04.319
+EEG relaxation opens a track's
+filter, a sensor fires clips.
+
+52
+00:04:04.359 --> 00:04:09.822
+The course's control_daw.py translates
+common actions (play, tempo, volume)
+
+53
+00:04:09.862 --> 00:04:14.884
+to each DAW, so the same code works
+with Logic Pro (through the OSC →
+
+54
+00:04:14.924 --> 00:04:19.400
+MIDI bridge), Ableton, Ardour,
+Bitwig, QLab or TouchDesigner.
+
+55
+00:04:20.700 --> 00:04:22.020
+6 · Theater and visuals
+
+56
+00:04:22.100 --> 00:04:26.323
+In shows, QLab (macOS) fires
+audio, video and lighting cues;
+
+57
+00:04:26.363 --> 00:04:28.455
+its OSC dictionary allows /go,
+
+58
+00:04:28.495 --> 00:04:32.648
+/cue/<n>/start or changing
+levels from a sensor or from SC.
+
+59
+00:04:32.688 --> 00:04:36.769
+TouchDesigner receives channels
+with the OSC In CHOP (each
+
+60
+00:04:36.809 --> 00:04:40.393
+address is a channel) and
+uses them to move images.
+
+61
+00:04:40.433 --> 00:04:44.483
+The same /tspm/datos/… that
+sounds can light and project.
+
+62
+00:04:46.083 --> 00:04:55.283
+In real time: TouchDesigner: a reactor
+of light pulsing with every UDP packet
+
+63
+00:04:55.983 --> 00:04:58.383
+To sum up
+
+64
+00:04:58.883 --> 00:05:00.033
+What you saw
+
+65
+00:05:00.083 --> 00:05:04.146
+Each DAW, its own language · Logic Pro:
+the plugin inside, the bridge outside
+
+66
+00:05:04.186 --> 00:05:06.649
+Ableton Live with AbletonOSC
+· Closing the loop
+
+67
+00:05:06.689 --> 00:05:09.300
+Data that drives production
+· Theater and visuals
+
+68
+00:05:09.900 --> 00:05:11.500
+Product of the week: Controlling
+a DAW from a surface and from code
+
+69
+00:05:11.600 --> 00:05:17.570
+Control a DAW's transport and mix (Logic
+Pro through the OSC → MIDI bridge, Live,
+
+70
+00:05:17.610 --> 00:05:22.986
+Ardour or Bitwig) from your own surface
+and from code (SC, Python or Pd),
+
+71
+00:05:23.026 --> 00:05:28.847
+with feedback to the surface (from the
+DAW or from the OSC Sonificador plugin).
+
+72
+00:05:28.887 --> 00:05:34.560
+On the platform build for Logic Pro play,
+stop, record, volume, mute and pan.
+
+73
+00:05:34.600 --> 00:05:39.160
+Hand in the configuration files,
+the code and a 1–2 min video.
+
+74
+00:05:39.200 --> 00:05:41.552
+✓ Logic Pro (puente OSC → MIDI) messages
+for: Play, Stop, Record, Track 1 volume,
+
+75
+00:05:41.592 --> 00:05:42.750
+Mute track 1, Track 1 pan.
+
+76
+00:05:42.800 --> 00:05:47.008
+Next video: OSC-P12 · Logic Pro
+and Ableton controlled by OSC
+
+77
+00:05:48.108 --> 00:05:58.508
+Next: Week 13 · From UPIC
+to IanniX: drawn time

@@ -1,0 +1,343 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+Everything fits in four bytes
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E02 · Inside a message:
+bytes, padding and types
+
+3
+00:00:26.300 --> 00:00:27.350
+This week
+
+4
+00:00:27.400 --> 00:00:32.050
+1 · Compute the 4-byte
+padding of an OSC string.
+
+5
+00:00:32.100 --> 00:00:36.750
+2 · Write OSC integers, floats,
+strings and booleans in hexadecimal.
+
+6
+00:00:36.800 --> 00:00:42.250
+3 · Tell int32 from float32 and
+explain why it matters to the receiver.
+
+7
+00:00:42.300 --> 00:00:47.350
+4 · Decode a packet and detect
+alignment and tag errors.
+
+8
+00:00:47.400 --> 00:00:53.750
+5 · Check the bytes with Wireshark
+or with the lab's decoder.
+
+9
+00:00:54.400 --> 00:00:56.800
+The explanation
+
+10
+00:00:57.200 --> 00:00:58.520
+1 · Everything in blocks of 4
+
+11
+00:00:58.600 --> 00:01:02.270
+In OSC everything is
+a multiple of 4 bytes.
+
+12
+00:01:02.310 --> 00:01:08.999
+A string is written in ASCII, at least
+one zero byte is added and it is padded
+
+13
+00:01:09.039 --> 00:01:15.297
+with zeros to complete the block.
+“/a” is 2 letters: with the zero it's 3
+
+14
+00:01:15.337 --> 00:01:20.732
+and is padded to 4. “/tspm” is 5:
+with the zero 6, padded to 8.
+
+15
+00:01:20.772 --> 00:01:24.787
+If the string already
+measures 4, the mandatory
+
+16
+00:01:24.827 --> 00:01:28.192
+zero opens a new block: “/abc” takes 8.
+
+17
+00:01:29.792 --> 00:01:36.258
+In 3D: /tspm/synth/a/freq ,f
+440.0 inside: address, type tag,
+
+18
+00:01:36.298 --> 00:01:40.992
+the float32 43 dc 00
+00 and the null padding
+
+19
+00:01:41.492 --> 00:01:42.812
+2 · The type tag
+
+20
+00:01:42.892 --> 00:01:47.231
+After the address comes
+a string that starts with
+
+21
+00:01:47.271 --> 00:01:50.806
+a comma and has one letter per argument.
+
+22
+00:01:50.846 --> 00:01:55.454
+It is also an OSC string,
+with its zero and padding.
+
+23
+00:01:55.494 --> 00:02:02.872
+The basic 1.0 types are i, f, s and b; the
+rest are optional, and 1.1 recommends T,
+
+24
+00:02:02.912 --> 00:02:08.900
+F, N and I, which carry no data:
+the value is in the letter itself.
+
+25
+00:02:10.500 --> 00:02:15.106
+In 3D: The /tspm namespace
+as a constellation:
+
+26
+00:02:15.146 --> 00:02:20.700
+the pattern /tspm/synth/*/freq
+lights only what matches
+
+27
+00:02:21.200 --> 00:02:22.520
+3 · Big-endian and floating point
+
+28
+00:02:22.600 --> 00:02:27.954
+Numbers are big-endian:
+most significant byte first.
+
+29
+00:02:27.994 --> 00:02:30.548
+Integer 1 is 00 00 00 01.
+
+30
+00:02:30.588 --> 00:02:38.016
+A float uses IEEE 754: 1 sign bit,
+8 exponent bits and 23 mantissa bits.
+
+31
+00:02:38.056 --> 00:02:42.581
+1.0 is 3f 80 00 00 and
+440.0 is 43 dc 00 00.
+
+32
+00:02:42.621 --> 00:02:50.608
+If a receiver reads a float's bytes as
+an integer, 1.0 becomes 1,065,353,216.
+
+33
+00:02:51.908 --> 00:02:53.228
+4 · A string as an argument
+
+34
+00:02:53.308 --> 00:02:59.105
+This is /tspm/mapeo/1 with the string
+"exp": the address takes 16 bytes,
+
+35
+00:02:59.145 --> 00:03:05.023
+the ,s tag takes 4 and "exp" (3 letters
+plus the zero) fits exactly in 4.
+
+36
+00:03:05.063 --> 00:03:07.861
+24 bytes in total, a multiple of 4.
+
+37
+00:03:07.901 --> 00:03:12.401
+The receiver knows where each
+part ends because it looks
+
+38
+00:03:12.441 --> 00:03:16.900
+for the first zero and jumps
+to the next multiple of 4.
+
+39
+00:03:18.500 --> 00:03:27.700
+In real time: TouchDesigner: a reactor
+of light pulsing with every UDP packet
+
+40
+00:03:28.200 --> 00:03:29.520
+5 · Data-less types
+
+41
+00:03:29.600 --> 00:03:35.434
+OSC 1.1 recommends T (true), F (false),
+N (nil) and I (impulse, a “bang”).
+
+42
+00:03:35.474 --> 00:03:39.324
+They take no data bytes:
+the message /t with true
+
+43
+00:03:39.364 --> 00:03:42.658
+false is just the address and the ,TF tag.
+
+44
+00:03:42.698 --> 00:03:45.833
+They're handy for switches and triggers;
+
+45
+00:03:45.873 --> 00:03:51.192
+if the receiver is old and doesn't
+know them, use integers 0 and 1.
+
+46
+00:03:52.492 --> 00:03:53.812
+6 · The most common errors
+
+47
+00:03:53.892 --> 00:03:58.520
+A packet that is not a multiple
+of 4, a string without its zero,
+
+48
+00:03:58.560 --> 00:04:04.429
+a tag without a comma or with more letters
+than arguments: the receiver drops it.
+
+49
+00:04:04.469 --> 00:04:09.389
+And the silent error: sending 440
+(integer) where 440.0 is expected.
+
+50
+00:04:09.429 --> 00:04:12.672
+Pure Data and SuperCollider
+convert, but JUCE
+
+51
+00:04:12.712 --> 00:04:15.484
+calling getFloat32() on an int throws.
+
+52
+00:04:17.083 --> 00:04:26.283
+In real time: IanniX: a score made of
+data; every curve is a series that sounds
+
+53
+00:04:26.783 --> 00:04:28.103
+7 · Checking with Wireshark
+
+54
+00:04:28.183 --> 00:04:33.118
+Wireshark captures the UDP packets
+of the loopback interface (lo0
+
+55
+00:04:33.158 --> 00:04:38.476
+on macOS) and has an OSC dissector:
+with the filter “osc” or “udp.port
+
+56
+00:04:38.516 --> 00:04:41.844
+== 9002” you see each
+message and its bytes.
+
+57
+00:04:41.884 --> 00:04:48.121
+If you add the port under Preferences →
+Protocols → OSC, it decodes it on its own.
+
+58
+00:04:48.161 --> 00:04:52.983
+It's the ultimate proof of what
+really went out on the network.
+
+59
+00:04:54.483 --> 00:04:56.883
+To sum up
+
+60
+00:04:57.383 --> 00:04:58.533
+What you saw
+
+61
+00:04:58.583 --> 00:05:01.065
+Everything in blocks of 4 · The type tag
+
+62
+00:05:01.105 --> 00:05:04.533
+Big-endian and floating point
+· A string as an argument
+
+63
+00:05:04.573 --> 00:05:07.056
+Data-less types · The most common errors
+
+64
+00:05:07.096 --> 00:05:08.675
+Checking with Wireshark
+
+65
+00:05:09.275 --> 00:05:10.875
+Product of the week: Five messages by hand
+
+66
+00:05:10.975 --> 00:05:14.949
+Write by hand and verify 5
+messages: int32, float32, string,
+
+67
+00:05:14.989 --> 00:05:19.833
+blob and true/false (the first four
+with the lab, the blob with osc_min).
+
+68
+00:05:19.873 --> 00:05:23.781
+On the platform leave
+/tspm/synth/a/gate 1 written by hand.
+
+69
+00:05:23.821 --> 00:05:26.724
+Hand in on Moodle a
+table with each message,
+
+70
+00:05:26.764 --> 00:05:29.735
+its hexadecimal and the
+Wireshark screenshot.
+
+71
+00:05:29.775 --> 00:05:31.525
+✓ Write by hand, in hexadecimal,
+the bytes of /tspm/synth/a/gate 1.
+
+72
+00:05:31.575 --> 00:05:35.758
+Next video: OSC-P02 · Building and
+reading messages in hex and in Wireshark
+
+73
+00:05:36.858 --> 00:05:47.258
+Next: Week 3 · Time and the network:
+bundles, timetags and patterns

@@ -1,0 +1,354 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+The world in a column
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E06 · Open data,
+normalization and time
+
+3
+00:00:26.300 --> 00:00:27.350
+This week
+
+4
+00:00:27.400 --> 00:00:31.158
+1 · Define sonification and distinguish
+audification, auditory icons,
+
+5
+00:00:31.198 --> 00:00:32.850
+earcons and parameter mapping.
+
+6
+00:00:32.900 --> 00:00:37.550
+2 · Read, clean and normalize
+a dataset with Python.
+
+7
+00:00:37.600 --> 00:00:42.250
+3 · Choose the playback rate and
+compute the time compression.
+
+8
+00:00:42.300 --> 00:00:47.350
+4 · Play the data as an OSC stream
+with the /tspm/datos convention.
+
+9
+00:00:47.400 --> 00:00:53.333
+5 · Listen to OSC in Sonic
+Pi with sync and live_loop.
+
+10
+00:00:53.983 --> 00:00:56.383
+The explanation
+
+11
+00:00:56.783 --> 00:00:58.103
+1 · What is sonifying?
+
+12
+00:00:58.183 --> 00:01:00.867
+Kramer (1994) and Hermann (2008) define
+
+13
+00:01:00.907 --> 00:01:03.940
+sonification as the
+systematic, reproducible
+
+14
+00:01:03.980 --> 00:01:09.249
+transformation of data into sound so
+that the data's relations can be heard.
+
+15
+00:01:09.289 --> 00:01:14.906
+There are several techniques: audification
+plays the data directly as a waveform;
+
+16
+00:01:14.946 --> 00:01:20.284
+auditory icons and earcons are sounds
+that signify events; parameter mapping,
+
+17
+00:01:20.324 --> 00:01:23.148
+the most used and the one in this course,
+
+18
+00:01:23.188 --> 00:01:26.191
+assigns each variable
+to a sound parameter.
+
+19
+00:01:27.792 --> 00:01:30.435
+In real time: TouchDesigner:
+
+20
+00:01:30.475 --> 00:01:36.992
+the weather arrives on /tspm/datos/clima/*
+and deforms the landscape
+
+21
+00:01:37.492 --> 00:01:38.812
+2 · The data chain
+
+22
+00:01:38.892 --> 00:01:43.838
+Before sounding, data goes through
+a chain: obtaining it (file or API),
+
+23
+00:01:43.878 --> 00:01:48.613
+cleaning it (missing values, units,
+comma decimals), normalizing it,
+
+24
+00:01:48.653 --> 00:01:50.930
+choosing the rate and sending it.
+
+25
+00:01:50.970 --> 00:01:53.458
+Each decision changes what you hear.
+
+26
+00:01:53.498 --> 00:01:58.484
+The course player does the last four
+steps and logs them in its output.
+
+27
+00:01:59.783 --> 00:02:01.103
+3 · Normalizing
+
+28
+00:02:01.183 --> 00:02:05.897
+Each column has its units:
+degrees, millimetres, magnitudes.
+
+29
+00:02:05.937 --> 00:02:09.383
+So any receiver understands
+it, it's brought
+
+30
+00:02:09.423 --> 00:02:12.236
+to 0–1 with (x − min) / (max − min).
+
+31
+00:02:12.276 --> 00:02:17.227
+An outlier (a huge earthquake)
+squeezes everything else near 0;
+
+32
+00:02:17.267 --> 00:02:20.951
+that's why the player
+has the --robusto option,
+
+33
+00:02:20.991 --> 00:02:25.983
+which uses the 2nd and 98th
+percentiles instead of min and max.
+
+34
+00:02:27.583 --> 00:02:36.783
+In real time: IanniX: a score made of
+data; every curve is a series that sounds
+
+35
+00:02:37.283 --> 00:02:38.603
+4 · Compressing time
+
+36
+00:02:38.683 --> 00:02:41.448
+A year of daily data is 365 rows.
+
+37
+00:02:41.488 --> 00:02:47.909
+At 1 row per second it lasts 6 minutes;
+at 10 rows per second, 36.5 seconds.
+
+38
+00:02:47.949 --> 00:02:52.754
+Too slow and the shape is lost;
+too fast and events blur.
+
+39
+00:02:52.794 --> 00:02:57.174
+For trends, 5–20 rows/s;
+for isolated events, fewer.
+
+40
+00:02:57.214 --> 00:03:00.275
+The rate is also a design parameter.
+
+41
+00:03:01.575 --> 00:03:02.895
+5 · Hearing earthquakes
+
+42
+00:03:02.975 --> 00:03:07.669
+Here the magnitude of a synthetic
+earthquake series controls
+
+43
+00:03:07.709 --> 00:03:11.140
+a filter's cutoff with
+an exponential curve.
+
+44
+00:03:11.180 --> 00:03:13.350
+Big events “open” the sound.
+
+45
+00:03:13.390 --> 00:03:18.478
+Try another column (depth) and
+another parameter in the data lab:
+
+46
+00:03:18.518 --> 00:03:21.358
+the same series tells another story.
+
+47
+00:03:22.958 --> 00:03:29.802
+In 3D: Fourteen days of
+(synthetic) weather as a landscape:
+
+48
+00:03:29.842 --> 00:03:34.158
+each day peels off as a sounding wave
+
+49
+00:03:34.658 --> 00:03:35.978
+6 · Sonic Pi listens
+
+50
+00:03:36.058 --> 00:03:39.835
+Sonic Pi receives OSC on port
+4560 and turns it into “cues”:
+
+51
+00:03:39.875 --> 00:03:45.114
+the message /tspm/datos/clima/temperatura
+shows up as /osc:127.0.0.1:52344/tspm/… .
+
+52
+00:03:45.154 --> 00:03:48.040
+With sync
+"/osc*/tspm/datos/clima/temperatura"
+
+53
+00:03:48.080 --> 00:03:50.775
+a live_loop waits for
+each datum and plays.
+
+54
+00:03:50.815 --> 00:03:55.650
+So the data sets the rhythm; with get
+instead of sync, the loop itself does.
+
+55
+00:03:57.250 --> 00:03:59.922
+In real time: TouchDesigner:
+
+56
+00:03:59.962 --> 00:04:06.450
+the aurora follows the /tspm/bci/banda/*
+bands of the simulated EEG
+
+57
+00:04:06.950 --> 00:04:08.270
+7 · Data responsibly
+
+58
+00:04:08.350 --> 00:04:13.638
+Sonifying isn't neutral: scales,
+timbres and rates can dramatize or hide.
+
+59
+00:04:13.678 --> 00:04:16.995
+Cite the source, state
+which normalization you
+
+60
+00:04:17.035 --> 00:04:19.841
+used and be careful with personal data.
+
+61
+00:04:19.881 --> 00:04:25.534
+The same set with a major scale or a low
+noise sounds “good” or “threatening”:
+
+62
+00:04:25.574 --> 00:04:29.150
+that decision is yours
+and must be in the report.
+
+63
+00:04:30.650 --> 00:04:33.050
+To sum up
+
+64
+00:04:33.550 --> 00:04:34.700
+What you saw
+
+65
+00:04:34.750 --> 00:04:37.601
+What is sonifying? · The data chain
+
+66
+00:04:37.641 --> 00:04:40.079
+Normalizing · Compressing time
+
+67
+00:04:40.119 --> 00:04:43.217
+Hearing earthquakes · Sonic Pi listens
+
+68
+00:04:43.257 --> 00:04:44.842
+Data responsibly
+
+69
+00:04:45.442 --> 00:04:47.042
+Product of the week: Data
+player and Sonic Pi piece
+
+70
+00:04:47.142 --> 00:04:50.058
+Choose a real dataset (open, cited),
+
+71
+00:04:50.098 --> 00:04:56.054
+play it to OSC with Python and write
+a Sonic Pi piece that listens to it.
+
+72
+00:04:56.094 --> 00:05:02.131
+On the platform leave the dataset
+loaded and at least 300 messages played.
+
+73
+00:05:02.171 --> 00:05:08.702
+Hand in the CSV (or API), the script,
+the .rb, the recording and a source sheet.
+
+74
+00:05:08.742 --> 00:05:10.492
+✓ A dataset with at least 100
+rows and 3 numeric columns.
+
+75
+00:05:10.542 --> 00:05:12.292
+✓ Play at least 300 messages.
+
+76
+00:05:12.342 --> 00:05:16.550
+Next video: OSC-P06 ·
+From a CSV to Sonic Pi
+
+77
+00:05:17.650 --> 00:05:28.050
+Next: Week 7 · OSC in C++:
+from byte to object

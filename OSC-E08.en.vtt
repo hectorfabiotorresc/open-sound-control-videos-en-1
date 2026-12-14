@@ -1,0 +1,302 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+Halfway there
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E08 · Midterm review
+
+3
+00:00:26.300 --> 00:00:27.350
+This week
+
+4
+00:00:27.400 --> 00:00:34.450
+1 · Build the chain data → Python
+→ OSC → Pd or SC end to end.
+
+5
+00:00:34.500 --> 00:00:39.550
+2 · Design two different sonifications
+of the same dataset and compare them.
+
+6
+00:00:39.600 --> 00:00:45.850
+3 · Choose each mapping's polarity
+(more data = higher or lower?).
+
+7
+00:00:45.900 --> 00:00:49.750
+4 · Debug the chain with
+monitors on each stretch.
+
+8
+00:00:49.800 --> 00:00:54.958
+5 · Document and justify
+decisions in a report.
+
+9
+00:00:55.608 --> 00:00:58.008
+The explanation
+
+10
+00:00:58.408 --> 00:00:59.728
+1 · The whole chain
+
+11
+00:00:59.808 --> 00:01:02.120
+Three programs, two network stretches.
+
+12
+00:01:02.160 --> 00:01:04.225
+The player reads the CSV and sends
+
+13
+00:01:04.265 --> 00:01:06.824
+/tspm/datos/<source>/<channel> to 57120 or
+
+14
+00:01:06.864 --> 00:01:08.114
+9000.
+
+15
+00:01:08.154 --> 00:01:10.219
+The receiver maps and synthesizes.
+
+16
+00:01:10.259 --> 00:01:13.004
+In between, a monitor
+to see what's going on.
+
+17
+00:01:13.044 --> 00:01:16.223
+Each stretch is tested
+separately before joining it:
+
+18
+00:01:16.263 --> 00:01:21.400
+first the player against the monitor, then
+the monitor replaced by the synthesizer.
+
+19
+00:01:23.000 --> 00:01:34.200
+In 3D: The complete system:
+every node feeds one sound core
+
+20
+00:01:34.700 --> 00:01:36.020
+2 · Two sonifications, one question
+
+21
+00:01:36.100 --> 00:01:38.429
+A sonification answers a question:
+
+22
+00:01:38.469 --> 00:01:43.029
+when does it rain most? are there
+seasons? do earthquakes cluster?
+
+23
+00:01:43.069 --> 00:01:47.210
+Design two versions that answer
+it differently: for example,
+
+24
+00:01:47.250 --> 00:01:51.809
+a continuous one (exponential
+pitch) and an event-based one (scale
+
+25
+00:01:51.849 --> 00:01:55.363
+and notes only when the
+datum crosses a threshold).
+
+26
+00:01:55.403 --> 00:01:58.608
+Compare which makes the
+answer easier to hear.
+
+27
+00:02:00.208 --> 00:02:07.052
+In 3D: Fourteen days of
+(synthetic) weather as a landscape:
+
+28
+00:02:07.092 --> 00:02:11.408
+each day peels off as a sounding wave
+
+29
+00:02:11.908 --> 00:02:13.228
+3 · Polarity and metaphor
+
+30
+00:02:13.308 --> 00:02:17.566
+Walker and Kramer showed that
+listeners expect polarities:
+
+31
+00:02:17.606 --> 00:02:22.606
+more temperature is usually heard
+as higher, but more size as lower.
+
+32
+00:02:22.646 --> 00:02:25.348
+The inverted mapping exists for that.
+
+33
+00:02:25.388 --> 00:02:28.608
+Choose the polarity
+that matches your data's
+
+34
+00:02:28.648 --> 00:02:31.316
+metaphor and write it in the report.
+
+35
+00:02:32.917 --> 00:02:36.143
+In real time: TouchDesigner:
+
+36
+00:02:36.183 --> 00:02:44.117
+the weather arrives on /tspm/datos/clima/*
+and deforms the landscape
+
+37
+00:02:44.617 --> 00:02:45.937
+4 · Debugging by stretches
+
+38
+00:02:46.017 --> 00:02:49.481
+If nothing sounds, don't
+guess: follow the signal.
+
+39
+00:02:49.521 --> 00:02:51.374
+Does the player print rows?
+
+40
+00:02:51.414 --> 00:02:53.757
+Does the monitor see the messages?
+
+41
+00:02:53.797 --> 00:02:58.102
+Does the receiver print what it
+gets (OSCFunc.trace, [print])?
+
+42
+00:02:58.142 --> 00:03:03.609
+Is DSP on? In that order, each question
+rules out half of the possible errors.
+
+43
+00:03:04.908 --> 00:03:06.228
+5 · What is assessed
+
+44
+00:03:06.308 --> 00:03:10.315
+The rubric has five parts:
+the chain works end to end;
+
+45
+00:03:10.355 --> 00:03:14.811
+the two versions are really
+different and each is justified;
+
+46
+00:03:14.851 --> 00:03:18.108
+mappings use sensible
+ranges and curves; the
+
+47
+00:03:18.148 --> 00:03:21.031
+audio is clean (no clicks or clipping);
+
+48
+00:03:21.071 --> 00:03:23.429
+and the report documents source,
+
+49
+00:03:23.469 --> 00:03:26.691
+transformation,
+mappings and what is heard.
+
+50
+00:03:28.292 --> 00:03:31.057
+In 3D: An OSC network: Pure Data,
+
+51
+00:03:31.097 --> 00:03:34.797
+SuperCollider, JUCE,
+Python, Unity, Blender,
+
+52
+00:03:34.837 --> 00:03:38.492
+IanniX and TouchDesigner
+talk to each other
+
+53
+00:03:39.192 --> 00:03:41.592
+To sum up
+
+54
+00:03:42.092 --> 00:03:43.242
+What you saw
+
+55
+00:03:43.292 --> 00:03:46.734
+The whole chain · Two
+sonifications, one question
+
+56
+00:03:46.774 --> 00:03:50.004
+Polarity and metaphor ·
+Debugging by stretches
+
+57
+00:03:50.044 --> 00:03:51.592
+What is assessed
+
+58
+00:03:52.192 --> 00:03:53.792
+Product of the week: Midterm:
+data → OSC → sound chain
+
+59
+00:03:53.892 --> 00:04:00.234
+Hand in on Moodle: the CSV and its sheet,
+the Python script, the Pd patch or .scd,
+
+60
+00:04:00.274 --> 00:04:03.736
+two 60–120 s audio files
+and the report (max.
+
+61
+00:04:03.776 --> 00:04:05.137
+3 pages).
+
+62
+00:04:05.177 --> 00:04:11.052
+On the platform leave the dataset loaded
+and played (at least 300 messages).
+
+63
+00:04:11.092 --> 00:04:12.842
+✓ A dataset with at least 150
+rows and 3 numeric columns.
+
+64
+00:04:12.892 --> 00:04:14.642
+✓ Play at least 300 messages.
+
+65
+00:04:14.692 --> 00:04:18.883
+Next video: OSC-P08 · How
+to hand in the midterm
+
+66
+00:04:19.983 --> 00:04:30.383
+Next: Week 9 · From the network
+thread to the audio thread

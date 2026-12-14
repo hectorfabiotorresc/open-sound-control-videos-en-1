@@ -1,0 +1,334 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+Nunca bloquees el audio
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E09 · Del hilo de red al hilo de audio
+
+3
+00:00:26.300 --> 00:00:27.350
+En esta semana
+
+4
+00:00:27.400 --> 00:00:30.002
+1 · Describir la estructura
+de un plugin JUCE
+
+5
+00:00:30.042 --> 00:00:32.450
+(procesador, editor, parámetros, estado).
+
+6
+00:00:32.500 --> 00:00:35.950
+2 · Exponer los mapeos como parámetros
+de AudioProcessorValueTreeState.
+
+7
+00:00:36.000 --> 00:00:39.850
+3 · Guardar y recuperar presets con
+getStateInformation / setStateInformation.
+
+8
+00:00:39.900 --> 00:00:43.050
+4 · Suavizar parámetros por
+muestra con SmoothedValue.
+
+9
+00:00:43.100 --> 00:00:46.648
+5 · Compilar VST3/AU/Standalone con CMake,
+
+10
+00:00:46.688 --> 00:00:52.667
+validar el AU con auval y probar el
+plugin en Logic Pro (o en Ardour).
+
+11
+00:00:53.317 --> 00:00:55.717
+La explicación
+
+12
+00:00:56.117 --> 00:00:57.437
+1 · Anatomía de un plugin
+
+13
+00:00:57.517 --> 00:01:01.898
+Un plugin JUCE tiene dos clases:
+el procesador (AudioProcessor),
+
+14
+00:01:01.938 --> 00:01:07.287
+que vive mientras el proyecto esté abierto
+y produce el audio en processBlock,
+
+15
+00:01:07.327 --> 00:01:12.537
+y el editor (AudioProcessorEditor),
+la ventana que puede abrirse y cerrarse.
+
+16
+00:01:12.577 --> 00:01:16.752
+Por eso el receptor OSC va en
+el procesador, no en el editor:
+
+17
+00:01:16.792 --> 00:01:19.900
+si cierras la ventana,
+la sonificación sigue.
+
+18
+00:01:21.500 --> 00:01:25.209
+En 3D: El plugin «OSC
+Sonificador» de JUCE:
+
+19
+00:01:25.249 --> 00:01:31.700
+los mensajes mueven las perillas y
+/tspm/mapeo/1 granular cambia el sonido
+
+20
+00:01:32.200 --> 00:01:33.520
+2 · Parámetros que el DAW ve
+
+21
+00:01:33.600 --> 00:01:38.197
+AudioProcessorValueTreeState (APVTS)
+declara los parámetros del plugin:
+
+22
+00:01:38.237 --> 00:01:41.136
+el mapeo de cada voz
+(lista de cinco curvas),
+
+23
+00:01:41.176 --> 00:01:43.487
+los rangos, el suavizado, el puerto.
+
+24
+00:01:43.527 --> 00:01:46.295
+El DAW los ve, los
+automatiza y los guarda.
+
+25
+00:01:46.335 --> 00:01:50.736
+Un mensaje OSC puede cambiar un
+parámetro, pero conviene hacerlo con
+
+26
+00:01:50.776 --> 00:01:55.608
+setValueNotifyingHost desde el hilo
+de mensajes para que el DAW se entere.
+
+27
+00:01:57.208 --> 00:02:06.408
+En tiempo real: TouchDesigner: un reactor
+de luz que late con cada paquete UDP
+
+28
+00:02:06.908 --> 00:02:08.228
+3 · Los mismos mapeos, en C++
+
+29
+00:02:08.308 --> 00:02:13.636
+El plugin usa mapeo.hpp del núcleo del
+curso: las mismas fórmulas que Pd, SC,
+
+30
+00:02:13.676 --> 00:02:17.471
+Python y esta web, comprobadas
+con los mismos vectores.
+
+31
+00:02:17.511 --> 00:02:21.235
+Por eso un preset «Escala
+pentatónica» suena igual que
+
+32
+00:02:21.275 --> 00:02:24.691
+la versión de SuperCollider
+con los mismos datos.
+
+33
+00:02:25.992 --> 00:02:27.312
+4 · Suavizar por muestra
+
+34
+00:02:27.392 --> 00:02:33.718
+En el plugin, el dato llega 10 o 20 veces
+por segundo pero el audio corre a 48 000
+
+35
+00:02:33.758 --> 00:02:39.696
+muestras por segundo. juce::SmoothedValue
+reparte el cambio a lo largo de las
+
+36
+00:02:39.736 --> 00:02:45.752
+muestras: con una rampa de 50 ms a 48 kHz,
+el valor llega a su destino en 2400
+
+37
+00:02:45.792 --> 00:02:47.149
+muestras.
+
+38
+00:02:47.189 --> 00:02:53.400
+Se fija el destino con setTargetValue y
+se lee con getNextValue en cada muestra.
+
+39
+00:02:55.000 --> 00:03:01.174
+En 3D: Una consola movida
+por OSC: desde una tableta,
+
+40
+00:03:01.214 --> 00:03:05.200
+/track/N/volume levanta los faders
+
+41
+00:03:05.700 --> 00:03:07.020
+5 · Presets y estado
+
+42
+00:03:07.100 --> 00:03:11.859
+getStateInformation convierte el estado
+del APVTS en bytes (normalmente XML)
+
+43
+00:03:11.899 --> 00:03:16.153
+que el DAW guarda con el proyecto;
+setStateInformation los recupera.
+
+44
+00:03:16.193 --> 00:03:19.500
+Un preset es ese mismo estado
+guardado con un nombre.
+
+45
+00:03:19.540 --> 00:03:24.488
+El OSC Sonificador trae tres: Lineal
+suave, Escala pentatónica y Nube granular,
+
+46
+00:03:24.528 --> 00:03:28.317
+y uno se puede elegir también
+por OSC con /tspm/mapeo/<voz>.
+
+47
+00:03:29.617 --> 00:03:30.937
+6 · Compilar en tres formatos
+
+48
+00:03:31.017 --> 00:03:33.969
+Con la API de CMake de
+JUCE, juce_add_plugin
+
+49
+00:03:34.009 --> 00:03:36.213
+declara el plugin y sus formatos:
+
+50
+00:03:36.253 --> 00:03:41.381
+Standalone (una aplicación), VST3
+(Windows, macOS, Linux) y AU (solo macOS).
+
+51
+00:03:41.421 --> 00:03:44.713
+Al compilar se copian a
+las carpetas del sistema.
+
+52
+00:03:44.753 --> 00:03:50.426
+Un detalle importante: dos instancias del
+plugin no pueden escuchar el mismo puerto;
+
+53
+00:03:50.466 --> 00:03:52.234
+el puerto es un parámetro.
+
+54
+00:03:53.833 --> 00:03:57.079
+En tiempo real: TouchDesigner:
+
+55
+00:03:57.119 --> 00:04:03.033
+una ráfaga de partículas por
+cada mensaje OSC recibido
+
+56
+00:04:03.733 --> 00:04:06.133
+En resumen
+
+57
+00:04:06.633 --> 00:04:07.783
+Lo que viste
+
+58
+00:04:07.833 --> 00:04:10.953
+Anatomía de un plugin ·
+Parámetros que el DAW ve
+
+59
+00:04:10.993 --> 00:04:14.113
+Los mismos mapeos, en C++
+· Suavizar por muestra
+
+60
+00:04:14.153 --> 00:04:17.050
+Presets y estado ·
+Compilar en tres formatos
+
+61
+00:04:17.650 --> 00:04:19.250
+Producto de la semana: Plugin
+«OSC Sonificador» con 3 presets
+
+62
+00:04:19.350 --> 00:04:24.470
+Compila el plugin (VST3, AU o
+Standalone) con tus propios tres presets
+
+63
+00:04:24.510 --> 00:04:28.525
+y pruébalo en Logic Pro (o
+en Ardour) con datos reales.
+
+64
+00:04:28.565 --> 00:04:32.727
+En la plataforma deja guardadas
+las tres configuraciones.
+
+65
+00:04:32.767 --> 00:04:34.865
+Entrega el código modificado,
+
+66
+00:04:34.905 --> 00:04:38.109
+un proyecto del DAW con
+el plugin y un audio
+
+67
+00:04:38.149 --> 00:04:40.910
+de 60 s que pase por los tres presets.
+
+68
+00:04:40.950 --> 00:04:42.843
+✓ Guardar al menos 3
+configuraciones de mapeo distintas
+
+69
+00:04:42.883 --> 00:04:44.500
+que, entre todas,
+controlen: freq, corte, amp.
+
+70
+00:04:44.550 --> 00:04:48.758
+Siguiente video: OSC-P09 · El
+plugin en Logic Pro con tres presets
+
+71
+00:04:49.858 --> 00:05:00.258
+Siguiente: Semana 10 · Del gesto
+al mensaje: calibrar y filtrar

@@ -1,0 +1,349 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+Los datos quieren sonar
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E04 · Sonificar: del dato al parámetro
+
+3
+00:00:26.300 --> 00:00:27.350
+En esta semana
+
+4
+00:00:27.400 --> 00:00:34.050
+1 · Recibir OSC en Pd con [netreceive -u
+-b] y [oscparse] y enrutarlo con [route].
+
+5
+00:00:34.100 --> 00:00:38.750
+2 · Enviar OSC desde Pd con
+[oscformat] y [netsend -u -b].
+
+6
+00:00:38.800 --> 00:00:43.450
+3 · Aplicar los mapeos lineal y
+exponencial a frecuencia y filtro.
+
+7
+00:00:43.500 --> 00:00:47.350
+4 · Suavizar un control con
+[line~] para evitar clics.
+
+8
+00:00:47.400 --> 00:00:53.333
+5 · Justificar por qué la frecuencia
+se mapea en escala exponencial.
+
+9
+00:00:53.983 --> 00:00:56.383
+La explicación
+
+10
+00:00:56.783 --> 00:00:58.103
+1 · La cadena de recepción
+
+11
+00:00:58.183 --> 00:01:03.452
+[netreceive -u -b 9000] escucha UDP
+en el puerto 9000 y entrega los bytes
+
+12
+00:01:03.492 --> 00:01:08.979
+crudos (-b es binario). [oscparse] los
+convierte en una lista: cada segmento
+
+13
+00:01:09.019 --> 00:01:14.434
+de la dirección es un símbolo (o un
+número si es numérico) y después vienen
+
+14
+00:01:14.474 --> 00:01:19.888
+los argumentos. [list trim] quita el
+selector «list» y [route tspm], [route
+
+15
+00:01:19.928 --> 00:01:22.983
+datos]… bajan por el árbol hasta el valor.
+
+16
+00:01:24.283 --> 00:01:25.603
+2 · La cadena de envío
+
+17
+00:01:25.683 --> 00:01:31.166
+Para enviar, [oscformat tspm synth a
+freq] arma el mensaje con esa dirección:
+
+18
+00:01:31.206 --> 00:01:37.191
+le entra una lista de argumentos y sale la
+lista de bytes. [netsend -u -b] la envía;
+
+19
+00:01:37.231 --> 00:01:42.068
+primero hay que conectarlo con el
+mensaje [connect 127.0.0.1 57120(.
+
+20
+00:01:42.108 --> 00:01:46.483
+Con [set …( puedes cambiar la
+dirección de oscformat en vivo.
+
+21
+00:01:48.083 --> 00:01:51.144
+En tiempo real: TouchDesigner:
+
+22
+00:01:51.184 --> 00:01:57.283
+el clima llega por /tspm/datos/clima/*
+y deforma el paisaje
+
+23
+00:01:57.783 --> 00:01:59.103
+3 · Un dato, tres curvas
+
+24
+00:01:59.183 --> 00:02:02.073
+El dato llega normalizado entre 0 y 1.
+
+25
+00:02:02.113 --> 00:02:06.006
+Mapear es elegir cómo se
+convierte en un parámetro.
+
+26
+00:02:06.046 --> 00:02:12.175
+Con un mapeo lineal a frecuencia, la mitad
+del recorrido se gasta en los agudos:
+
+27
+00:02:12.215 --> 00:02:16.185
+nuestro oído percibe la
+altura de forma logarítmica.
+
+28
+00:02:16.225 --> 00:02:21.429
+El mapeo exponencial y = a·(b/a)^x
+reparte el recorrido por octavas:
+
+29
+00:02:21.469 --> 00:02:24.400
+de 40 a 4000 Hz, el 0,5 cae en 400 Hz.
+
+30
+00:02:25.700 --> 00:02:27.020
+4 · El filtro también es exponencial
+
+31
+00:02:27.100 --> 00:02:33.262
+La frecuencia de corte de un filtro se
+oye igual que la altura: por octavas.
+
+32
+00:02:33.302 --> 00:02:38.892
+Por eso en el curso corte va de 80
+a 12 000 Hz con mapeo exponencial.
+
+33
+00:02:38.932 --> 00:02:42.483
+En Pd la fórmula es
+[expr 80*pow(150, $f1)].
+
+34
+00:02:42.523 --> 00:02:48.317
+La resonancia y la amplitud, en cambio,
+se mapean bien de forma lineal.
+
+35
+00:02:49.917 --> 00:02:53.877
+En tiempo real: TouchDesigner:
+
+36
+00:02:53.917 --> 00:03:01.117
+una ráfaga de partículas por
+cada mensaje OSC recibido
+
+37
+00:03:01.617 --> 00:03:02.937
+5 · Sin clics: suavizar
+
+38
+00:03:03.017 --> 00:03:07.072
+Los datos llegan a saltos
+(10 o 20 por segundo).
+
+39
+00:03:07.112 --> 00:03:11.166
+Si cambias la amplitud
+de golpe, se oye un clic.
+
+40
+00:03:11.206 --> 00:03:14.920
+En Pd se usa [line~]
+con un tiempo de rampa:
+
+41
+00:03:14.960 --> 00:03:18.673
+[$1 50( hace llegar al
+nuevo valor en 50 ms.
+
+42
+00:03:18.713 --> 00:03:25.025
+Es el mismo suavizado de un polo que
+usan SC (Lag) y JUCE (SmoothedValue).
+
+43
+00:03:26.625 --> 00:03:32.255
+En tiempo real: IanniX:
+una partitura hecha de datos;
+
+44
+00:03:32.295 --> 00:03:35.825
+cada curva es una serie que suena
+
+45
+00:03:36.325 --> 00:03:37.645
+6 · Tres canales, una voz
+
+46
+00:03:37.725 --> 00:03:41.146
+El sonificador del curso
+recibe tres canales del clima:
+
+47
+00:03:41.186 --> 00:03:43.599
+temperatura → frecuencia (exponencial),
+
+48
+00:03:43.639 --> 00:03:48.004
+humedad → corte del filtro (exponencial)
+y viento → amplitud (lineal).
+
+49
+00:03:48.044 --> 00:03:52.974
+Un mensaje /tspm/mapeo/1 "escala" cambia
+la frecuencia a la escala pentatónica.
+
+50
+00:03:53.014 --> 00:03:57.733
+Con los mismos datos, la pieza pasa de
+un glissando continuo a una melodía.
+
+51
+00:03:59.333 --> 00:04:05.402
+En 3D: Catorce días de clima
+(sintético) como paisaje:
+
+52
+00:04:05.442 --> 00:04:10.533
+cada día se desprende
+como una onda que suena
+
+53
+00:04:11.033 --> 00:04:12.353
+7 · Pd, Purr Data y Max
+
+54
+00:04:12.433 --> 00:04:16.137
+En Pd vanilla oscparse/oscformat
+existen desde la versión 0.46.
+
+55
+00:04:16.177 --> 00:04:20.298
+Purr Data trae además los objetos
+de mrpeach ([unpackOSC], [routeOSC],
+
+56
+00:04:20.338 --> 00:04:23.685
+[udpreceive]), que todavía
+aparecen en muchos tutoriales.
+
+57
+00:04:23.725 --> 00:04:26.954
+Max usa [udpreceive] y [udpsend],
+que ya entienden OSC.
+
+58
+00:04:26.994 --> 00:04:30.441
+La lógica es la misma: recibir,
+enrutar, mapear, suavizar.
+
+59
+00:04:31.942 --> 00:04:34.342
+En resumen
+
+60
+00:04:34.842 --> 00:04:35.992
+Lo que viste
+
+61
+00:04:36.042 --> 00:04:38.610
+La cadena de recepción
+· La cadena de envío
+
+62
+00:04:38.650 --> 00:04:41.946
+Un dato, tres curvas · El
+filtro también es exponencial
+
+63
+00:04:41.986 --> 00:04:44.555
+Sin clics: suavizar ·
+Tres canales, una voz
+
+64
+00:04:44.595 --> 00:04:46.133
+Pd, Purr Data y Max
+
+65
+00:04:46.733 --> 00:04:48.333
+Producto de la semana:
+Patch receptor con dos mapeos
+
+66
+00:04:48.433 --> 00:04:53.647
+Construye (o adapta el del curso) un
+patch de Pd que reciba tres canales
+
+67
+00:04:53.687 --> 00:04:58.827
+de datos y los sonifique con dos
+mapeos distintos, conmutables por OSC.
+
+68
+00:04:58.867 --> 00:05:02.840
+En la plataforma deja guardadas
+las dos configuraciones
+
+69
+00:05:02.880 --> 00:05:05.102
+(frecuencia, corte y amplitud).
+
+70
+00:05:05.142 --> 00:05:10.793
+Entrega el .pd, los dos audios de 30 s
+y un párrafo que compare lo que se oye.
+
+71
+00:05:10.833 --> 00:05:12.727
+✓ Guardar al menos 2
+configuraciones de mapeo distintas
+
+72
+00:05:12.767 --> 00:05:14.383
+que, entre todas,
+controlen: freq, corte, amp.
+
+73
+00:05:14.433 --> 00:05:18.633
+Siguiente video: OSC-P04 · Un
+sonificador de 3 canales en Pure Data
+
+74
+00:05:19.733 --> 00:05:30.133
+Siguiente: Semana 5 · SuperCollider:
+el lenguaje, el servidor y OSC

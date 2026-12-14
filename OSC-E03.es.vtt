@@ -1,0 +1,381 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+El tiempo también viaja
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E03 · El tiempo y la red:
+bundles, timetags y patrones
+
+3
+00:00:26.300 --> 00:00:27.350
+En esta semana
+
+4
+00:00:27.400 --> 00:00:30.418
+1 · Construir un bundle
+con timetag y explicar
+
+5
+00:00:30.458 --> 00:00:33.250
+su estructura (#bundle, timetag, tamaños).
+
+6
+00:00:33.300 --> 00:00:37.950
+2 · Convertir entre hora Unix
+y timetag NTP de 64 bits.
+
+7
+00:00:38.000 --> 00:00:46.250
+3 · Escribir patrones con ?, *, [ ], [! ],
+{ } y // que lleguen solo a donde deben.
+
+8
+00:00:46.300 --> 00:00:50.550
+4 · Diseñar un espacio de nombres
+coherente para un proyecto.
+
+9
+00:00:50.600 --> 00:00:56.167
+5 · Elegir el transporte (UDP,
+TCP/SLIP, WebSocket) según el caso.
+
+10
+00:00:56.817 --> 00:00:59.217
+La explicación
+
+11
+00:00:59.617 --> 00:01:00.937
+1 · El bundle
+
+12
+00:01:01.017 --> 00:01:06.124
+Un bundle empieza con la cadena
+#bundle, sigue con un timetag de 8
+
+13
+00:01:06.164 --> 00:01:10.960
+bytes y después cada elemento
+precedido de su tamaño en int32.
+
+14
+00:01:11.000 --> 00:01:14.859
+Los elementos pueden ser
+mensajes u otros bundles.
+
+15
+00:01:14.899 --> 00:01:19.539
+Todo lo que hay dentro se aplica
+a la vez, de forma atómica:
+
+16
+00:01:19.579 --> 00:01:23.400
+el filtro y la nota cambian
+en el mismo instante.
+
+17
+00:01:25.000 --> 00:01:29.360
+En 3D: Un bundle espera
+su timetag y entrega
+
+18
+00:01:29.400 --> 00:01:33.260
+sus tres mensajes en el mismo instante;
+
+19
+00:01:33.300 --> 00:01:36.200
+los sueltos llegan con jitter
+
+20
+00:01:36.700 --> 00:01:38.020
+2 · El timetag NTP
+
+21
+00:01:38.100 --> 00:01:43.989
+El timetag usa el formato de NTP: 32 bits
+de segundos desde el 1 de enero de 1900
+
+22
+00:01:44.029 --> 00:01:49.698
+y 32 bits de fracción de segundo (2³²
+partes, unos 233 picosegundos cada una).
+
+23
+00:01:49.738 --> 00:01:54.967
+Para pasar de la hora Unix (desde
+1970) se suman 2 208 988 800 segundos.
+
+24
+00:01:55.007 --> 00:01:59.692
+El valor especial 0x0000000000000001
+significa «inmediatamente».
+
+25
+00:02:00.992 --> 00:02:02.312
+3 · Por qué el timetag
+
+26
+00:02:02.392 --> 00:02:05.206
+La red no entrega a intervalos regulares:
+
+27
+00:02:05.246 --> 00:02:08.338
+cada paquete tarda un
+poco distinto (jitter).
+
+28
+00:02:08.378 --> 00:02:13.072
+Si un secuenciador envía mensajes
+sueltos, el ritmo llega deformado.
+
+29
+00:02:13.112 --> 00:02:17.944
+Si envía bundles con un timetag
+adelantado, por ejemplo ahora + 50 ms,
+
+30
+00:02:17.984 --> 00:02:22.121
+el receptor los guarda y los
+ejecuta en el instante marcado:
+
+31
+00:02:22.161 --> 00:02:25.671
+el jitter desaparece a
+cambio de una latencia fija.
+
+32
+00:02:25.711 --> 00:02:29.609
+SuperCollider hace exactamente
+esto con s.latency = 0.2.
+
+33
+00:02:30.908 --> 00:02:32.228
+4 · Patrones de dirección
+
+34
+00:02:32.308 --> 00:02:37.804
+La dirección de un mensaje que llega
+puede ser un patrón: ? es un carácter,
+
+35
+00:02:37.844 --> 00:02:41.051
+* es cualquier cadena
+dentro de un segmento,
+
+36
+00:02:41.091 --> 00:02:43.930
+[abc] y [a-z] un carácter del conjunto,
+
+37
+00:02:43.970 --> 00:02:48.654
+[!abc] uno que no esté, y {freq,amp}
+cualquiera de las palabras.
+
+38
+00:02:48.694 --> 00:02:53.451
+El receptor compara el patrón con
+su espacio de nombres y entrega
+
+39
+00:02:53.491 --> 00:02:57.108
+el mensaje a todas las
+direcciones que coinciden.
+
+40
+00:02:58.708 --> 00:03:03.656
+En tiempo real: IanniX:
+una rosa de paquetes,
+
+41
+00:03:03.696 --> 00:03:07.908
+cada pétalo es un mensaje en el tiempo
+
+42
+00:03:08.408 --> 00:03:09.728
+5 · El comodín de rama: //
+
+43
+00:03:09.808 --> 00:03:15.099
+OSC 1.1 agrega // (del lenguaje XPath):
+coincide con cualquier número de segmentos
+
+44
+00:03:15.139 --> 00:03:16.919
+intermedios. //alpha llega a
+
+45
+00:03:16.959 --> 00:03:18.545
+/tspm/bci/banda/alpha y a
+
+46
+00:03:18.585 --> 00:03:19.975
+/tspm/datos/eeg/alpha.
+
+47
+00:03:20.015 --> 00:03:23.616
+Es cómodo, pero no todas las
+bibliotecas lo implementan;
+
+48
+00:03:23.656 --> 00:03:27.816
+en este curso funciona en el
+núcleo C++, en la web y en osc_min.
+
+49
+00:03:29.417 --> 00:03:34.247
+En 3D: El espacio de nombres
+/tspm como constelación:
+
+50
+00:03:34.287 --> 00:03:39.617
+el patrón /tspm/synth/*/freq
+enciende solo lo que coincide
+
+51
+00:03:40.117 --> 00:03:41.437
+6 · Diseñar el espacio de nombres
+
+52
+00:03:41.517 --> 00:03:47.177
+Un buen espacio de nombres va de lo
+general a lo particular (proyecto, módulo,
+
+53
+00:03:47.217 --> 00:03:51.708
+instancia, parámetro), usa
+minúsculas sin espacios ni acentos,
+
+54
+00:03:51.748 --> 00:03:56.604
+deja los números para las instancias
+(/voz/1) y no mezcla unidades:
+
+55
+00:03:56.644 --> 00:03:59.235
+si /freq es en Hz, siempre es en Hz.
+
+56
+00:03:59.275 --> 00:04:04.317
+Documéntalo en una tabla con tipos
+y rangos, como la § 4.1 del curso.
+
+57
+00:04:05.617 --> 00:04:06.937
+7 · UDP, TCP con SLIP, WebSocket
+
+58
+00:04:07.017 --> 00:04:12.184
+UDP es el transporte típico: cada
+paquete es un mensaje o un bundle,
+
+59
+00:04:12.224 --> 00:04:17.238
+sin conexión y sin garantía;
+si se pierde uno, el siguiente sigue.
+
+60
+00:04:17.278 --> 00:04:22.062
+TCP garantiza la entrega y el
+orden, pero es un flujo de bytes:
+
+61
+00:04:22.102 --> 00:04:26.044
+hay que marcar dónde empieza
+y termina cada paquete,
+
+62
+00:04:26.084 --> 00:04:30.332
+con un prefijo de tamaño (OSC
+1.0) o con SLIP (OSC 1.1).
+
+63
+00:04:30.372 --> 00:04:34.544
+Una pérdida en TCP detiene
+todo hasta la retransmisión.
+
+64
+00:04:34.584 --> 00:04:39.025
+El navegador no puede usar UDP:
+usa WebSocket y un puente.
+
+65
+00:04:40.625 --> 00:04:45.685
+En 3D: UDP: paquetes
+sueltos, uno se pierde.
+
+66
+00:04:45.725 --> 00:04:50.825
+TCP con SLIP: un flujo
+continuo y confirmado
+
+67
+00:04:51.525 --> 00:04:53.925
+En resumen
+
+68
+00:04:54.425 --> 00:04:55.575
+Lo que viste
+
+69
+00:04:55.625 --> 00:04:57.334
+El bundle · El timetag NTP
+
+70
+00:04:57.374 --> 00:05:00.160
+Por qué el timetag · Patrones de dirección
+
+71
+00:05:00.200 --> 00:05:03.793
+El comodín de rama: // ·
+Diseñar el espacio de nombres
+
+72
+00:05:03.833 --> 00:05:05.717
+UDP, TCP con SLIP, WebSocket
+
+73
+00:05:06.317 --> 00:05:07.917
+Producto de la semana: Espacio
+de nombres y bundle a tiempo
+
+74
+00:05:08.017 --> 00:05:12.931
+Diseña el espacio de nombres de un
+proyecto (al menos 12 direcciones
+
+75
+00:05:12.971 --> 00:05:17.376
+/tspm/… con tipos y rangos
+documentados) y deja escrito en el
+
+76
+00:05:17.416 --> 00:05:20.800
+laboratorio de direcciones
+el espacio completo.
+
+77
+00:05:20.840 --> 00:05:24.444
+Entrega en Moodle la tabla
+y la salida del monitor
+
+78
+00:05:24.484 --> 00:05:27.577
+con un bundle a +500
+ms que suena a tiempo.
+
+79
+00:05:27.617 --> 00:05:29.367
+✓ Al menos 12 direcciones válidas y
+distintas que empiecen por /tspm/.
+
+80
+00:05:29.417 --> 00:05:33.633
+Siguiente video: OSC-P03 · Un bundle que
+suena a tiempo y un espacio de nombres
+
+81
+00:05:34.733 --> 00:05:45.133
+Siguiente: Semana 4 · Sonificar:
+del dato al parámetro

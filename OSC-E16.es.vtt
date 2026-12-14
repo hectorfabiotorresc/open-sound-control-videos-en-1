@@ -1,0 +1,340 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+Que tus datos suenen
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E16 · Proyecto final:
+arquitectura, bitácora y defensa
+
+3
+00:00:26.300 --> 00:00:27.350
+En esta semana
+
+4
+00:00:27.400 --> 00:00:32.450
+1 · Diseñar y montar un sistema
+OSC de al menos tres nodos.
+
+5
+00:00:32.500 --> 00:00:37.150
+2 · Documentar nodos, puertos,
+espacio de nombres y orden de arranque.
+
+6
+00:00:37.200 --> 00:00:41.450
+3 · Justificar los mapeos con
+criterios perceptuales y del material.
+
+7
+00:00:41.500 --> 00:00:46.950
+4 · Declarar el uso de IA y aplicar
+el protocolo ético de datos.
+
+8
+00:00:47.000 --> 00:00:51.458
+5 · Presentar y defender
+el sistema funcionando.
+
+9
+00:00:52.108 --> 00:00:54.508
+La explicación
+
+10
+00:00:54.908 --> 00:00:56.228
+1 · Tres proyectos de ejemplo
+
+11
+00:00:56.308 --> 00:01:00.598
+La carpeta 12_Proyectos_integrados
+trae tres sistemas completos,
+
+12
+00:01:00.638 --> 00:01:03.710
+para inspirarte y para
+ver cómo se documentan:
+
+13
+00:01:03.750 --> 00:01:08.987
+una instalación que sonifica y anima
+datos climáticos (Python → SC + Blender),
+
+14
+00:01:09.027 --> 00:01:11.626
+una performance donde el EEG dirige una
+
+15
+00:01:11.666 --> 00:01:14.535
+partitura de IanniX
+que toca SuperCollider,
+
+16
+00:01:14.575 --> 00:01:19.108
+y un juego en Unity cuyos eventos
+suenan en Pd y se ven en Blender.
+
+17
+00:01:20.708 --> 00:01:25.605
+En tiempo real:
+TouchDesigner como escenario
+
+18
+00:01:25.645 --> 00:01:29.908
+VJ: /tspm/mapeo cambia de mundo visual
+
+19
+00:01:30.408 --> 00:01:31.728
+2 · El diagrama de nodos
+
+20
+00:01:31.808 --> 00:01:37.274
+El documento más útil del proyecto es
+el diagrama: cada nodo con su programa,
+
+21
+00:01:37.314 --> 00:01:42.781
+su IP y el puerto en que escucha; cada
+flecha con las direcciones que viajan.
+
+22
+00:01:42.821 --> 00:01:47.429
+Con él cualquiera puede montar el
+sistema, y tú puedes depurarlo.
+
+23
+00:01:47.469 --> 00:01:50.862
+Úsalo también para decidir
+el orden de arranque:
+
+24
+00:01:50.902 --> 00:01:54.191
+primero los receptores,
+al final los emisores.
+
+25
+00:01:55.792 --> 00:02:06.992
+En 3D: El sistema completo: todos los
+nodos alimentan un mismo núcleo de sonido
+
+26
+00:02:07.492 --> 00:02:08.812
+3 · Mapeos que se pueden defender
+
+27
+00:02:08.892 --> 00:02:13.520
+En la defensa te preguntarán por
+qué cada dato va a cada parámetro.
+
+28
+00:02:13.560 --> 00:02:18.118
+Una buena respuesta habla de
+percepción (la altura es logarítmica,
+
+29
+00:02:18.158 --> 00:02:21.183
+el oído separa mejor
+altura y timbre que dos
+
+30
+00:02:21.223 --> 00:02:23.900
+alturas), de metáfora (más profundidad,
+
+31
+00:02:23.940 --> 00:02:28.498
+más grave) y del material (qué
+pregunta responde la sonificación).
+
+32
+00:02:28.538 --> 00:02:33.275
+Muestra el mismo dato con dos mapeos
+y explica por qué elegiste uno.
+
+33
+00:02:34.575 --> 00:02:35.895
+4 · La bitácora
+
+34
+00:02:35.975 --> 00:02:39.433
+La bitácora reúne todo: título
+e integrantes, descripción,
+
+35
+00:02:39.473 --> 00:02:43.413
+espacio de nombres (tabla de
+direcciones, tipos y rangos), mapeos,
+
+36
+00:02:43.453 --> 00:02:47.333
+decisiones con su porqué, pruebas
+realizadas, repositorio, video,
+
+37
+00:02:47.373 --> 00:02:48.840
+declaración de uso de IA,
+
+38
+00:02:48.880 --> 00:02:53.303
+protocolo ético (si hay datos personales
+o biométricos) y reflexión final.
+
+39
+00:02:53.343 --> 00:02:56.358
+El laboratorio de bitácora
+la exporta en Markdown.
+
+40
+00:02:57.958 --> 00:03:05.001
+En tiempo real:
+TouchDesigner como escenario
+
+41
+00:03:05.041 --> 00:03:11.158
+VJ: /tspm/mapeo cambia de mundo visual
+
+42
+00:03:11.658 --> 00:03:12.978
+5 · Evaluar un instrumento o sistema
+
+43
+00:03:13.058 --> 00:03:16.527
+La comunidad NIME discute
+cómo evaluar sistemas
+
+44
+00:03:16.567 --> 00:03:19.214
+como el tuyo (Barbosa et al., 2015):
+
+45
+00:03:19.254 --> 00:03:23.619
+¿funciona de forma fiable?,
+¿qué se puede expresar con él?,
+
+46
+00:03:23.659 --> 00:03:29.740
+¿qué siente quien lo toca o lo escucha?,
+¿la sonificación deja oír lo que promete?
+
+47
+00:03:29.780 --> 00:03:33.174
+Incluye en la bitácora
+al menos una prueba con
+
+48
+00:03:33.214 --> 00:03:36.275
+otra persona y lo que aprendiste de ella.
+
+49
+00:03:37.875 --> 00:03:42.293
+En tiempo real: Unity:
+«Constelación» en juego;
+
+50
+00:03:42.333 --> 00:03:47.075
+cada estrella y cada golpe
+suenan en SuperCollider
+
+51
+00:03:47.575 --> 00:03:48.895
+6 · La defensa
+
+52
+00:03:48.975 --> 00:03:54.540
+Diez minutos: dos para presentar la
+idea y el diagrama, cuatro para mostrar
+
+53
+00:03:54.580 --> 00:03:59.622
+el sistema funcionando en vivo (o
+el video si un dispositivo falla),
+
+54
+00:03:59.662 --> 00:04:04.032
+dos para los mapeos y las
+decisiones, y dos para preguntas.
+
+55
+00:04:04.072 --> 00:04:09.338
+Ten preparado el plan B: el simulador
+de EEG, un CSV grabado, el video.
+
+56
+00:04:09.378 --> 00:04:14.983
+Un sistema en red siempre puede fallar;
+saber por qué también es saber OSC.
+
+57
+00:04:16.483 --> 00:04:18.883
+En resumen
+
+58
+00:04:19.383 --> 00:04:20.533
+Lo que viste
+
+59
+00:04:20.583 --> 00:04:23.796
+Tres proyectos de ejemplo
+· El diagrama de nodos
+
+60
+00:04:23.836 --> 00:04:26.710
+Mapeos que se pueden
+defender · La bitácora
+
+61
+00:04:26.750 --> 00:04:29.800
+Evaluar un instrumento
+o sistema · La defensa
+
+62
+00:04:30.400 --> 00:04:32.000
+Producto de la semana: Proyecto
+integrado, video, bitácora y defensa
+
+63
+00:04:32.100 --> 00:04:35.187
+Entrega en Moodle el
+enlace al repositorio,
+
+64
+00:04:35.227 --> 00:04:40.642
+el video de 3–5 min y la bitácora
+completa (exportada desde la plataforma);
+
+65
+00:04:40.682 --> 00:04:42.824
+defiende el proyecto en clase.
+
+66
+00:04:42.864 --> 00:04:46.169
+En la plataforma deja
+la bitácora con al menos
+
+67
+00:04:46.209 --> 00:04:48.860
+3 nodos, 2 mapeos y todos los campos.
+
+68
+00:04:48.900 --> 00:04:50.650
+✓ ≥ 3 nodos con nombre
+y puerto, y ≥ 2 mapeos.
+
+69
+00:04:50.700 --> 00:04:52.865
+✓ Campos completos: titulo, integrantes,
+descripcion, espacio, mapeos, decisiones,
+
+70
+00:04:52.905 --> 00:04:54.250
+pruebas, repositorio,
+video, ia, etica, reflexion.
+
+71
+00:04:54.300 --> 00:04:58.508
+Siguiente video: OSC-P16 · Llenar
+la bitácora y preparar la defensa
+
+72
+00:04:59.608 --> 00:05:10.008
+Fin del curso: que tus datos suenen

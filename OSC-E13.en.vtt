@@ -1,0 +1,313 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+Drawn time
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E13 · From UPIC to IanniX: drawn time
+
+3
+00:00:26.300 --> 00:00:27.350
+This week
+
+4
+00:00:27.400 --> 00:00:32.450
+1 · Place IanniX in the graphic
+score tradition (Xenakis, UPIC).
+
+5
+00:00:32.500 --> 00:00:37.150
+2 · Create curves, cursors and triggers
+and configure their OSC messages.
+
+6
+00:00:37.200 --> 00:00:41.450
+3 · Write a score with an
+IanniX JavaScript script.
+
+7
+00:00:41.500 --> 00:00:46.550
+4 · Receive cursors and triggers
+in SC or Pd and sonify them.
+
+8
+00:00:46.600 --> 00:00:51.333
+5 · Build polyrhythms with
+cursors at different speeds.
+
+9
+00:00:51.983 --> 00:00:54.383
+The explanation
+
+10
+00:00:54.783 --> 00:00:56.103
+1 · From UPIC to IanniX
+
+11
+00:00:56.183 --> 00:01:00.803
+In 1977 Xenakis presented UPIC:
+a tablet where “arcs” of time and
+
+12
+00:01:00.843 --> 00:01:04.890
+pitch were drawn and the
+computer turned them into sound.
+
+13
+00:01:04.930 --> 00:01:08.188
+IanniX, developed since
+2002 in France (IanniX
+
+14
+00:01:08.228 --> 00:01:10.840
+Association, GPL), picks up the idea,
+
+15
+00:01:10.880 --> 00:01:14.712
+but doesn't synthesize:
+each graphic object sends OSC,
+
+16
+00:01:14.752 --> 00:01:17.795
+MIDI or serial messages
+to whoever listens.
+
+17
+00:01:17.835 --> 00:01:22.566
+The score draws the control; the
+sound is made by SC, Pd or a DAW.
+
+18
+00:01:24.167 --> 00:01:35.367
+In 3D: An IanniX score in 3D: cursors
+travel the curves and triggers flash
+
+19
+00:01:35.867 --> 00:01:37.187
+2 · Curves, cursors and triggers
+
+20
+00:01:37.267 --> 00:01:38.976
+Three objects suffice.
+
+21
+00:01:39.016 --> 00:01:42.632
+A curve is a path (points,
+ellipse, equation).
+
+22
+00:01:42.672 --> 00:01:49.150
+A cursor travels a curve at a speed and
+periodically sends its position and value.
+
+23
+00:01:49.190 --> 00:01:53.681
+A trigger is a point that
+fires when a cursor touches it.
+
+24
+00:01:53.721 --> 00:01:56.145
+With three cursors at speeds 1,
+
+25
+00:01:56.185 --> 00:02:02.067
+1.5 and 2 over different curves you
+get a polyrhythm you can see and hear.
+
+26
+00:02:03.667 --> 00:02:07.527
+In real time: IanniX live:
+
+27
+00:02:07.567 --> 00:02:16.867
+the cursors send /tspm/iannix/...
+and SuperCollider plays them
+
+28
+00:02:17.367 --> 00:02:18.687
+3 · A cursor's message
+
+29
+00:02:18.767 --> 00:02:22.163
+Each object has a message with
+a period and an OSC URL with
+
+30
+00:02:22.203 --> 00:02:26.589
+variables: setMessage current 20,
+osc://ip_out:57120/tspm/partitura/cursor/1
+
+31
+00:02:26.629 --> 00:02:28.919
+cursor_id cursor_value_x cursor_value_y.
+
+32
+00:02:28.959 --> 00:02:32.355
+Every 20 ms IanniX replaces
+the variables with their values
+
+33
+00:02:32.395 --> 00:02:36.024
+and sends. cursor_value_x and
+cursor_value_y are the normalized
+
+34
+00:02:36.064 --> 00:02:39.150
+0–1 position within the
+bounds you set: ready to map.
+
+35
+00:02:40.750 --> 00:02:42.904
+In real time: IanniX live:
+
+36
+00:02:42.944 --> 00:02:49.950
+three cursors travel the score and every
+position travels over OSC to SuperCollider
+
+37
+00:02:50.450 --> 00:02:51.770
+4 · Receiving the score
+
+38
+00:02:51.850 --> 00:02:57.550
+In SuperCollider, one OSCdef per cursor
+turns value_y into pitch (quantized
+
+39
+00:02:57.590 --> 00:03:02.601
+to pentatonic) and value_x into pan;
+triggers fire a resonant hit.
+
+40
+00:03:02.641 --> 00:03:07.116
+In Pd, [route cursor trigger]
+splits the two message types.
+
+41
+00:03:07.156 --> 00:03:11.442
+Each cursor is a voice: the
+curve's shape is the melody.
+
+42
+00:03:12.742 --> 00:03:14.062
+5 · The score that is a chart
+
+43
+00:03:14.142 --> 00:03:19.654
+csv_a_iannix.py draws a data series
+as a curve: 48 hours of temperature
+
+44
+00:03:19.694 --> 00:03:24.502
+and humidity become two paths,
+and each rainy hour, a trigger.
+
+45
+00:03:24.542 --> 00:03:29.819
+The score is literally the data's
+chart, and when played, it sounds.
+
+46
+00:03:29.859 --> 00:03:34.942
+It's a form of sonification that
+also lets you see what you hear.
+
+47
+00:03:36.542 --> 00:03:39.446
+In real time: The IanniX canvas:
+
+48
+00:03:39.486 --> 00:03:45.742
+every time the cursor crosses the
+curve it sends /tspm/iannix/cursor
+
+49
+00:03:46.242 --> 00:03:47.562
+6 · External control
+
+50
+00:03:47.642 --> 00:03:54.185
+IanniX also receives OSC (port 1234): with
+the script's onIncomingMessage function,
+
+51
+00:03:54.225 --> 00:04:00.214
+an external message can change cursor
+speed, move curves or start the score.
+
+52
+00:04:00.254 --> 00:04:04.814
+So EEG relaxation or a sensor
+can drive the piece's tempo:
+
+53
+00:04:04.854 --> 00:04:07.234
+the score becomes interactive.
+
+54
+00:04:08.733 --> 00:04:11.133
+To sum up
+
+55
+00:04:11.633 --> 00:04:12.783
+What you saw
+
+56
+00:04:12.833 --> 00:04:16.232
+From UPIC to IanniX · Curves,
+cursors and triggers
+
+57
+00:04:16.272 --> 00:04:18.984
+A cursor's message · Receiving the score
+
+58
+00:04:19.024 --> 00:04:22.050
+The score that is a
+chart · External control
+
+59
+00:04:22.650 --> 00:04:24.250
+Product of the week:
+2–3 minute IanniX score
+
+60
+00:04:24.350 --> 00:04:28.950
+Compose a 2–3 min IanniX score
+with at least 3 cursors and
+
+61
+00:04:28.990 --> 00:04:33.430
+6 curves (and triggers if you
+like) that plays SC or Pd.
+
+62
+00:04:33.470 --> 00:04:39.110
+On the platform leave the sketch with
+those minimums and 120 s or more.
+
+63
+00:04:39.150 --> 00:04:42.390
+Hand in the .iannix or .js, the receiver,
+
+64
+00:04:42.430 --> 00:04:45.910
+a screenshot of the
+score and the recording.
+
+65
+00:04:45.950 --> 00:04:47.700
+✓ ≥ 3 cursors, ≥ 6 curves and ≥ 120 s.
+
+66
+00:04:47.750 --> 00:04:51.967
+Next video: OSC-P13 · An IanniX
+score that plays SuperCollider
+
+67
+00:04:53.067 --> 00:05:03.467
+Next: Week 14 · Blender
+listens and Blender sounds

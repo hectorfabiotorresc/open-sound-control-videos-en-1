@@ -1,0 +1,344 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+El gesto se vuelve mensaje
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E10 · Del gesto al
+mensaje: calibrar y filtrar
+
+3
+00:00:26.300 --> 00:00:27.350
+En esta semana
+
+4
+00:00:27.400 --> 00:00:32.850
+1 · Diseñar una superficie de
+control que envíe /tspm/… a SC o Pd.
+
+5
+00:00:32.900 --> 00:00:37.950
+2 · Configurar un móvil como
+sensor OSC (IP, puerto, red común).
+
+6
+00:00:38.000 --> 00:00:43.450
+3 · Enviar OSC desde un microcontrolador
+por Wi-Fi (UDP) o por cable (SLIP).
+
+7
+00:00:43.500 --> 00:00:47.750
+4 · Usar puntos de la mano de
+MediaPipe como controlador.
+
+8
+00:00:47.800 --> 00:00:56.542
+5 · Diseñar mapeos de gesto a sonido de
+uno a uno, uno a varios y varios a uno.
+
+9
+00:00:57.192 --> 00:00:59.592
+La explicación
+
+10
+00:00:59.992 --> 00:01:01.312
+1 · De dónde vienen los gestos
+
+11
+00:01:01.392 --> 00:01:05.224
+Cuatro familias de controladores:
+superficies táctiles (TouchOSC,
+
+12
+00:01:05.264 --> 00:01:08.799
+Open Stage Control), el móvil
+como sensor (ZIG SIM, GyrOSC),
+
+13
+00:01:08.839 --> 00:01:11.718
+microcontroladores con
+sensores físicos (Arduino,
+
+14
+00:01:11.758 --> 00:01:14.279
+ESP32) y visión por
+computador (MediaPipe).
+
+15
+00:01:14.319 --> 00:01:18.609
+Todas terminan en lo mismo: mensajes
+OSC con números que hay que mapear.
+
+16
+00:01:20.208 --> 00:01:25.754
+En 3D: Un teléfono y un
+ESP32 envían giróscopo
+
+17
+00:01:25.794 --> 00:01:30.408
+y sensores por OSC hasta SuperCollider
+
+18
+00:01:30.908 --> 00:01:32.228
+2 · La red: IP y puerto
+
+19
+00:01:32.308 --> 00:01:35.811
+Un móvil o un ESP32 son
+otro equipo: no pueden
+
+20
+00:01:35.851 --> 00:01:38.738
+enviar a 127.0.0.1, que es «yo mismo».
+
+21
+00:01:38.778 --> 00:01:43.898
+Necesitan la IP del computador que
+suena (por ejemplo 192.168.1.20,
+
+22
+00:01:43.938 --> 00:01:48.211
+la ves en Ajustes de red) y
+estar en la misma red Wi-Fi.
+
+23
+00:01:48.251 --> 00:01:52.139
+Muchas redes institucionales
+aíslan a los clientes;
+
+24
+00:01:52.179 --> 00:01:57.108
+en ese caso usa un router propio
+o el punto de acceso del móvil.
+
+25
+00:01:58.708 --> 00:02:01.954
+En tiempo real: TouchDesigner:
+
+26
+00:02:01.994 --> 00:02:07.908
+una ráfaga de partículas por
+cada mensaje OSC recibido
+
+27
+00:02:08.408 --> 00:02:09.728
+3 · Tu propia superficie
+
+28
+00:02:09.808 --> 00:02:13.904
+Open Stage Control es libre:
+un servidor en tu computador
+
+29
+00:02:13.944 --> 00:02:17.968
+que sirve la superficie a
+cualquier navegador de la red.
+
+30
+00:02:18.008 --> 00:02:22.685
+Cada widget (fader, xy, botón)
+tiene su dirección OSC y su rango.
+
+31
+00:02:22.725 --> 00:02:28.709
+TouchOSC hace lo mismo como app de pago,
+con un editor muy pulido y scripts en Lua.
+
+32
+00:02:28.749 --> 00:02:34.191
+Diseña pensando en la mano: pocos
+controles grandes, agrupados por función.
+
+33
+00:02:35.492 --> 00:02:36.812
+4 · Microcontroladores: Wi-Fi o cable
+
+34
+00:02:36.892 --> 00:02:41.362
+Un ESP32 tiene Wi-Fi: con la
+biblioteca OSC de CNMAT arma
+
+35
+00:02:41.402 --> 00:02:45.476
+el mensaje y lo envía por
+UDP, 50 veces por segundo.
+
+36
+00:02:45.516 --> 00:02:51.094
+Un Arduino sin red lo envía por el
+cable USB, que es un flujo de bytes:
+
+37
+00:02:51.134 --> 00:02:54.021
+por eso usa SLIP (SLIPEncodedSerial),
+
+38
+00:02:54.061 --> 00:03:00.667
+que marca el fin de cada paquete con 0xC0
+y escapa ese byte si aparece en los datos.
+
+39
+00:03:00.707 --> 00:03:04.900
+En el computador,
+slip_serial_a_udp.py lo pasa a UDP.
+
+40
+00:03:06.500 --> 00:03:11.397
+En tiempo real:
+TouchDesigner como escenario
+
+41
+00:03:11.437 --> 00:03:15.700
+VJ: /tspm/mapeo cambia de mundo visual
+
+42
+00:03:16.200 --> 00:03:17.520
+5 · La mano como controlador
+
+43
+00:03:17.600 --> 00:03:22.207
+MediaPipe detecta 21 puntos por
+mano en cada cuadro de la cámara,
+
+44
+00:03:22.247 --> 00:03:25.710
+en local y sin enviar
+imágenes a ningún servidor.
+
+45
+00:03:25.750 --> 00:03:31.644
+El ejemplo del curso envía cada punto como
+/tspm/cam/mano/<i>/punto/<j> x y z (0–1)
+
+46
+00:03:31.684 --> 00:03:37.577
+y además rasgos útiles: la apertura entre
+pulgar e índice o la altura de la muñeca.
+
+47
+00:03:37.617 --> 00:03:41.192
+Es más expresivo mapear
+rasgos que puntos sueltos.
+
+48
+00:03:42.492 --> 00:03:43.812
+6 · Estrategias de mapeo del gesto
+
+49
+00:03:43.892 --> 00:03:49.800
+Hunt, Wanderley y Paradis distinguen tres
+estrategias: uno a uno (un sensor, un
+
+50
+00:03:49.840 --> 00:03:55.973
+parámetro), uno a varios (la inclinación
+cambia altura y filtro a la vez) y varios
+
+51
+00:03:56.013 --> 00:04:01.319
+a uno (el volumen depende de la
+velocidad y de la apertura de la mano).
+
+52
+00:04:01.359 --> 00:04:05.986
+Los instrumentos acústicos son
+casi siempre «varios a varios»:
+
+53
+00:04:06.026 --> 00:04:07.869
+por eso se sienten ricos.
+
+54
+00:04:07.909 --> 00:04:12.275
+Un mapeo solo uno a uno se
+siente como una mesa de mezcla.
+
+55
+00:04:13.875 --> 00:04:16.496
+En 3D: Una red OSC: Pure Data,
+
+56
+00:04:16.536 --> 00:04:19.600
+SuperCollider, JUCE, Python, Unity,
+
+57
+00:04:19.640 --> 00:04:21.197
+Blender,
+
+58
+00:04:21.237 --> 00:04:24.075
+IanniX y TouchDesigner se hablan
+
+59
+00:04:24.775 --> 00:04:27.175
+En resumen
+
+60
+00:04:27.675 --> 00:04:28.825
+Lo que viste
+
+61
+00:04:28.875 --> 00:04:31.583
+De dónde vienen los gestos
+· La red: IP y puerto
+
+62
+00:04:31.623 --> 00:04:34.789
+Tu propia superficie ·
+Microcontroladores: Wi-Fi o cable
+
+63
+00:04:34.829 --> 00:04:38.092
+La mano como controlador ·
+Estrategias de mapeo del gesto
+
+64
+00:04:38.692 --> 00:04:40.292
+Producto de la semana:
+Superficie propia + un sensor
+
+65
+00:04:40.392 --> 00:04:44.475
+Diseña una superficie de control
+propia (Open Stage Control
+
+66
+00:04:44.515 --> 00:04:48.807
+o TouchOSC) y conecta al menos
+un sensor (móvil, ESP32/Arduino
+
+67
+00:04:48.847 --> 00:04:52.441
+o cámara) que controle un
+proceso sonoro en SC o Pd.
+
+68
+00:04:52.481 --> 00:04:57.332
+En la plataforma registra tacto y
+aceleración (al menos 300 mensajes).
+
+69
+00:04:57.372 --> 00:04:59.848
+Entrega el archivo de la superficie,
+
+70
+00:04:59.888 --> 00:05:03.552
+el código del receptor y un
+video de 1 min tocándolo.
+
+71
+00:05:03.592 --> 00:05:05.342
+✓ Al menos 300 mensajes de los
+sensores tacto, acc (todos presentes).
+
+72
+00:05:05.392 --> 00:05:09.592
+Siguiente video: OSC-P10 · Una superficie
+y un sensor que tocan SuperCollider
+
+73
+00:05:10.692 --> 00:05:21.092
+Siguiente: Semana 11 · Escuchar
+el cerebro: EEG, bandas y ética

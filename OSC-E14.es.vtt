@@ -1,0 +1,347 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+La escena escucha
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E14 · Blender escucha y Blender suena
+
+3
+00:00:26.300 --> 00:00:27.350
+En esta semana
+
+4
+00:00:27.400 --> 00:00:30.639
+1 · Recibir OSC en Blender
+sin bloquear la interfaz
+
+5
+00:00:30.679 --> 00:00:33.250
+(socket no bloqueante + bpy.app.timers).
+
+6
+00:00:33.300 --> 00:00:37.550
+2 · Enviar posiciones y choques
+desde un manejador de cuadro.
+
+7
+00:00:37.600 --> 00:00:41.050
+3 · Convertir un conjunto
+de datos en keyframes.
+
+8
+00:00:41.100 --> 00:00:44.550
+4 · Sonificar choques con parámetros
+físicos (velocidad, altura).
+
+9
+00:00:44.600 --> 00:00:49.333
+5 · Sincronizar el sonido
+con el video renderizado.
+
+10
+00:00:49.983 --> 00:00:52.383
+La explicación
+
+11
+00:00:52.783 --> 00:00:54.103
+1 · Dos sentidos
+
+12
+00:00:54.183 --> 00:00:56.687
+OSC → Blender: un flujo de datos mueve,
+
+13
+00:00:56.727 --> 00:00:58.253
+escala o colorea objetos
+
+14
+00:00:58.293 --> 00:01:00.276
+(/tspm/escena/obj/<nombre>/pos,
+
+15
+00:01:00.316 --> 00:01:01.569
+/tspm/datos/…).
+
+16
+00:01:01.609 --> 00:01:07.048
+Blender → OSC: en cada cuadro se envía la
+posición de los objetos y, cuando rebotan,
+
+17
+00:01:07.088 --> 00:01:09.398
+un choque con su velocidad y altura.
+
+18
+00:01:09.438 --> 00:01:12.985
+El primero es visualización
+de datos en 3D; el segundo,
+
+19
+00:01:13.025 --> 00:01:14.983
+sonificación de una animación.
+
+20
+00:01:16.583 --> 00:01:18.333
+En tiempo real: Blender:
+cada choque de la simulación
+
+21
+00:01:18.373 --> 00:01:19.658
+sale como /tspm/escena/choque y suena
+
+22
+00:01:20.158 --> 00:01:21.478
+2 · No congelar Blender
+
+23
+00:01:21.558 --> 00:01:25.817
+Un socket que espera datos (recv
+bloqueante) congela Blender.
+
+24
+00:01:25.857 --> 00:01:28.495
+Y la API bpy no es segura entre hilos.
+
+25
+00:01:28.535 --> 00:01:32.512
+La solución del curso:
+un socket no bloqueante que se lee
+
+26
+00:01:32.552 --> 00:01:36.106
+60 veces por segundo desde
+bpy.app.timers.register.
+
+27
+00:01:36.146 --> 00:01:41.814
+Cada vez se vacía la cola de paquetes,
+se decodifican y se aplican a los objetos.
+
+28
+00:01:41.854 --> 00:01:45.941
+La función devuelve el intervalo
+para volver a ejecutarse.
+
+29
+00:01:47.542 --> 00:01:58.742
+En 3D: El sistema completo: todos los
+nodos alimentan un mismo núcleo de sonido
+
+30
+00:01:59.242 --> 00:02:00.562
+3 · La animación habla
+
+31
+00:02:00.642 --> 00:02:05.800
+bpy.app.handlers.frame_change_post ejecuta
+una función después de cada cuadro.
+
+32
+00:02:05.840 --> 00:02:10.199
+Allí se lee la posición evaluada
+de cada objeto (con el depsgraph,
+
+33
+00:02:10.239 --> 00:02:13.997
+para que funcione con física
+y modificadores) y se envía.
+
+34
+00:02:14.037 --> 00:02:16.730
+Un choque se detecta sin motor de física:
+
+35
+00:02:16.770 --> 00:02:21.661
+cuando la velocidad vertical pasa de
+bajar rápido a subir, hubo un rebote;
+
+36
+00:02:21.701 --> 00:02:24.234
+su magnitud es la velocidad del golpe.
+
+37
+00:02:25.533 --> 00:02:26.853
+4 · Un choque, un sonido
+
+38
+00:02:26.933 --> 00:02:31.020
+/tspm/escena/choque s f f
+lleva el nombre del objeto,
+
+39
+00:02:31.060 --> 00:02:33.823
+la velocidad del choque y la altura.
+
+40
+00:02:33.863 --> 00:02:38.496
+Un buen mapeo es físico:
+la velocidad controla la amplitud y
+
+41
+00:02:38.536 --> 00:02:43.246
+el brillo (un golpe fuerte es
+más brillante), el objeto elige
+
+42
+00:02:43.286 --> 00:02:47.528
+el timbre y la altura del
+rebote, la altura del sonido.
+
+43
+00:02:47.568 --> 00:02:52.941
+Así lo que se ve y lo que se oye
+coinciden: Chion lo llamó síncresis.
+
+44
+00:02:54.542 --> 00:02:59.493
+En tiempo real: TouchDesigner
+recibe las posiciones
+
+45
+00:02:59.533 --> 00:03:03.742
+de la escena y las
+dibuja como constelación
+
+46
+00:03:04.242 --> 00:03:05.562
+5 · Datos que se vuelven animación
+
+47
+00:03:05.642 --> 00:03:10.671
+csv_a_keyframes.py crea una barra por
+columna del CSV y un keyframe por fila:
+
+48
+00:03:10.711 --> 00:03:14.357
+la temperatura sube y baja
+en el tiempo de la animación.
+
+49
+00:03:14.397 --> 00:03:17.056
+Como cada barra se llama como su columna,
+
+50
+00:03:17.096 --> 00:03:22.125
+después recibir_osc.py puede moverla en
+vivo con /tspm/datos/clima/<columna>.
+
+51
+00:03:22.165 --> 00:03:27.234
+La misma escena sirve como gráfico
+animado o como instalación en tiempo real.
+
+52
+00:03:28.833 --> 00:03:31.454
+En 3D: Una red OSC: Pure Data,
+
+53
+00:03:31.494 --> 00:03:34.559
+SuperCollider, JUCE, Python, Unity,
+
+54
+00:03:34.599 --> 00:03:36.155
+Blender,
+
+55
+00:03:36.195 --> 00:03:39.033
+IanniX y TouchDesigner se hablan
+
+56
+00:03:39.533 --> 00:03:40.853
+6 · Render y sonido sincronizados
+
+57
+00:03:40.933 --> 00:03:44.119
+Durante el render,
+Blender no corre en tiempo
+
+58
+00:03:44.159 --> 00:03:46.844
+real: un cuadro puede tardar segundos.
+
+59
+00:03:46.884 --> 00:03:51.504
+Por eso, para el video final,
+enviar_osc.py anota los choques con
+
+60
+00:03:51.544 --> 00:03:56.165
+su tiempo en un CSV (REGISTRO),
+y sonificar_registro.py sintetiza
+
+61
+00:03:56.205 --> 00:04:00.251
+el audio desde ese registro
+y lo une al video con ffmpeg.
+
+62
+00:04:00.291 --> 00:04:03.733
+En vivo, el mismo guion
+envía OSC en el momento.
+
+63
+00:04:05.233 --> 00:04:07.633
+En resumen
+
+64
+00:04:08.133 --> 00:04:09.283
+Lo que viste
+
+65
+00:04:09.333 --> 00:04:11.581
+Dos sentidos · No congelar Blender
+
+66
+00:04:11.621 --> 00:04:14.339
+La animación habla · Un choque, un sonido
+
+67
+00:04:14.379 --> 00:04:18.550
+Datos que se vuelven animación
+· Render y sonido sincronizados
+
+68
+00:04:19.150 --> 00:04:20.750
+Producto de la semana: Animación
+dirigida por OSC y escena que suena
+
+69
+00:04:20.850 --> 00:04:24.923
+Haz una animación de 20–40
+s dirigida por OSC (datos,
+
+70
+00:04:24.963 --> 00:04:27.717
+sensor o EEG) y una escena que envíe
+
+71
+00:04:27.757 --> 00:04:31.132
+posiciones y choques
+sonificados en SC o Pd.
+
+72
+00:04:31.172 --> 00:04:36.488
+En la plataforma deja una escena
+con al menos 3 objetos y 20 choques.
+
+73
+00:04:36.528 --> 00:04:41.610
+Entrega el .blend, los guiones,
+el receptor y el video con sonido.
+
+74
+00:04:41.650 --> 00:04:43.400
+✓ ≥ 3 objetos y ≥ 20 choques sonificados.
+
+75
+00:04:43.450 --> 00:04:47.633
+Siguiente video: OSC-P14 · Animación
+por OSC y choques que suenan
+
+76
+00:04:48.733 --> 00:04:59.133
+Siguiente: Semana 15 ·
+El juego como instrumento

@@ -1,0 +1,388 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+La señal invisible
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E01 · De MIDI a la red: nace OSC
+
+3
+00:00:26.300 --> 00:00:27.350
+En esta semana
+
+4
+00:00:27.400 --> 00:00:31.042
+1 · Explicar qué problema
+resolvió OSC frente a
+
+5
+00:00:31.082 --> 00:00:34.450
+MIDI 1.0 y qué relación
+tiene con MIDI 2.0.
+
+6
+00:00:34.500 --> 00:00:39.950
+2 · Reconocer las partes de un mensaje:
+dirección, etiqueta de tipos y argumentos.
+
+7
+00:00:40.000 --> 00:00:43.416
+3 · Ubicar en un mapa
+los emisores, receptores,
+
+8
+00:00:43.456 --> 00:00:46.250
+puertos y monitores de un sistema OSC.
+
+9
+00:00:46.300 --> 00:00:51.750
+4 · Enviar un mensaje y capturarlo
+en un monitor (Protokol u oscdump).
+
+10
+00:00:51.800 --> 00:00:57.750
+5 · Usar la convención de direcciones
+y puertos del curso (/tspm).
+
+11
+00:00:58.400 --> 00:01:00.800
+La explicación
+
+12
+00:01:01.200 --> 00:01:02.520
+1 · De MIDI a OSC
+
+13
+00:01:02.600 --> 00:01:06.276
+MIDI 1.0 (1983) conectó
+sintetizadores con un cable
+
+14
+00:01:06.316 --> 00:01:09.336
+serie a 31,25 kbit/s y mensajes de 7 bits.
+
+15
+00:01:09.376 --> 00:01:11.741
+Funcionó tan bien que sigue vivo,
+
+16
+00:01:11.781 --> 00:01:16.258
+pero sus números son pequeños y
+sus mensajes no tienen nombre.
+
+17
+00:01:16.298 --> 00:01:22.014
+En 1997 Matthew Wright y Adrian Freed
+presentaron en el ICMC Open SoundControl:
+
+18
+00:01:22.054 --> 00:01:27.989
+mensajes con nombre jerárquico, enteros y
+flotantes de 32 bits y viaje por la red.
+
+19
+00:01:28.029 --> 00:01:32.983
+La especificación 1.0 se publicó
+en 2002 y la propuesta 1.1 en 2009.
+
+20
+00:01:34.283 --> 00:01:35.603
+2 · Lo que cambia
+
+21
+00:01:35.683 --> 00:01:38.480
+La diferencia no es solo de resolución.
+
+22
+00:01:38.520 --> 00:01:41.609
+En MIDI el significado
+de un número depende
+
+23
+00:01:41.649 --> 00:01:44.155
+de una tabla acordada (el control 7
+
+24
+00:01:44.195 --> 00:01:49.757
+es el volumen); en OSC el mensaje dice
+lo que es: /tspm/synth/a/corte 1200.0.
+
+25
+00:01:49.797 --> 00:01:54.777
+OSC no define transporte ni significados:
+es un formato de contenido.
+
+26
+00:01:54.817 --> 00:01:59.691
+Por eso sirve igual para un sintetizador,
+una animación o un juego.
+
+27
+00:02:01.292 --> 00:02:12.492
+En 3D: El sistema completo: todos los
+nodos alimentan un mismo núcleo de sonido
+
+28
+00:02:12.992 --> 00:02:14.312
+3 · Un mensaje por dentro
+
+29
+00:02:14.392 --> 00:02:19.441
+Un mensaje tiene tres partes, siempre
+alineadas a 4 bytes: la dirección
+
+30
+00:02:19.481 --> 00:02:24.315
+(texto terminado en cero),
+la etiqueta de tipos que empieza por coma
+
+31
+00:02:24.355 --> 00:02:28.688
+(,ff = dos flotantes) y los
+argumentos en binario big-endian.
+
+32
+00:02:28.728 --> 00:02:33.203
+Aquí ves /tspm/synth/a/nota con
+440.0 y 0.5: 32 bytes en total.
+
+33
+00:02:33.243 --> 00:02:35.609
+La semana 2 lo escribirás a mano.
+
+34
+00:02:36.908 --> 00:02:38.228
+4 · Quién envía, quién escucha
+
+35
+00:02:38.308 --> 00:02:41.013
+Un sistema OSC es una red de nodos.
+
+36
+00:02:41.053 --> 00:02:47.366
+Cada receptor escucha en un puerto UDP
+(SuperCollider en 57120, Pure Data en 9000
+
+37
+00:02:47.406 --> 00:02:53.171
+en este curso) y cada emisor necesita
+saber la IP y el puerto del destino.
+
+38
+00:02:53.211 --> 00:02:56.779
+Un mismo programa puede
+ser emisor y receptor.
+
+39
+00:02:56.819 --> 00:03:01.525
+El monitor es un receptor más
+que solo muestra lo que llega.
+
+40
+00:03:03.125 --> 00:03:05.746
+En 3D: Una red OSC: Pure Data,
+
+41
+00:03:05.786 --> 00:03:08.850
+SuperCollider, JUCE, Python, Unity,
+
+42
+00:03:08.890 --> 00:03:10.447
+Blender,
+
+43
+00:03:10.487 --> 00:03:13.325
+IanniX y TouchDesigner se hablan
+
+44
+00:03:13.825 --> 00:03:15.145
+5 · El ecosistema
+
+45
+00:03:15.225 --> 00:03:20.173
+OSC lo hablan entornos de síntesis (Pure
+Data, SuperCollider, Max, Sonic Pi),
+
+46
+00:03:20.213 --> 00:03:25.356
+lenguajes (Python, C++ con JUCE, C# en
+Unity), superficies de control (TouchOSC,
+
+47
+00:03:25.396 --> 00:03:28.336
+Open Stage Control),
+sensores (móviles, ESP32,
+
+48
+00:03:28.376 --> 00:03:30.668
+cámara con MediaPipe, diademas EEG),
+
+49
+00:03:30.708 --> 00:03:33.583
+DAWs (Ableton con AbletonOSC,
+Bitwig, Ardour,
+
+50
+00:03:33.623 --> 00:03:35.980
+QLab; Logic Pro a través de un plugin
+
+51
+00:03:36.020 --> 00:03:40.450
+o de un puente OSC → MIDI) y medios
+(IanniX, Blender, TouchDesigner).
+
+52
+00:03:40.490 --> 00:03:44.442
+Este curso los recorre todos
+con un mismo espacio de nombres.
+
+53
+00:03:46.042 --> 00:03:49.206
+En tiempo real: IanniX en vivo:
+
+54
+00:03:49.246 --> 00:03:55.242
+tres cursores recorren sus
+curvas y SuperCollider los toca
+
+55
+00:03:55.742 --> 00:03:57.062
+6 · La convención del curso
+
+56
+00:03:57.142 --> 00:03:59.732
+Para que cualquier nodo
+pueda reemplazar a otro,
+
+57
+00:03:59.772 --> 00:04:04.335
+todos los ejemplos usan el espacio /tspm:
+/tspm/datos/… para los datos normalizados,
+
+58
+00:04:04.375 --> 00:04:07.951
+/tspm/synth/<voz>/… para la síntesis,
+/tspm/sensor/…, /tspm/bci/…,
+
+59
+00:04:07.991 --> 00:04:09.650
+/tspm/escena/… y /tspm/juego/….
+
+60
+00:04:09.690 --> 00:04:13.525
+El patrón /tspm/synth/*/freq llega
+a la frecuencia de todas las voces.
+
+61
+00:04:15.125 --> 00:04:19.840
+En tiempo real:
+TouchDesigner en tiempo real:
+
+62
+00:04:19.880 --> 00:04:26.325
+cada dirección /tspm que llega
+se enciende en la constelación
+
+63
+00:04:26.825 --> 00:04:28.145
+7 · Primero, ver
+
+64
+00:04:28.225 --> 00:04:32.345
+La regla de oro: antes de
+sonificar, mira lo que llega.
+
+65
+00:04:32.385 --> 00:04:36.051
+Abre un monitor en el
+puerto de destino, envía un
+
+66
+00:04:36.091 --> 00:04:39.605
+mensaje y comprueba
+dirección, tipos y valores.
+
+67
+00:04:39.645 --> 00:04:43.992
+La mitad de los problemas de
+OSC son un puerto equivocado,
+
+68
+00:04:44.032 --> 00:04:50.233
+una IP equivocada o un 440 que era entero
+cuando el receptor esperaba un flotante.
+
+69
+00:04:51.733 --> 00:04:54.133
+En resumen
+
+70
+00:04:54.633 --> 00:04:55.783
+Lo que viste
+
+71
+00:04:55.833 --> 00:04:57.890
+De MIDI a OSC · Lo que cambia
+
+72
+00:04:57.930 --> 00:05:01.506
+Un mensaje por dentro ·
+Quién envía, quién escucha
+
+73
+00:05:01.546 --> 00:05:04.326
+El ecosistema · La convención del curso
+
+74
+00:05:04.366 --> 00:05:05.925
+Primero, ver
+
+75
+00:05:06.525 --> 00:05:08.125
+Producto de la semana: Mapa
+del ecosistema y primer mensaje
+
+76
+00:05:08.225 --> 00:05:13.223
+Dibuja (en papel o en una herramienta
+de diagramas) el mapa de tu sistema:
+
+77
+00:05:13.263 --> 00:05:16.900
+qué programas envían, cuáles
+reciben y en qué puertos.
+
+78
+00:05:16.940 --> 00:05:20.440
+En la plataforma deja armado
+un mensaje de nota para
+
+79
+00:05:20.480 --> 00:05:23.300
+cualquier voz (/tspm/synth/<voz>/nota ff).
+
+80
+00:05:23.340 --> 00:05:27.385
+Entrega en Moodle la captura
+de Protokol y el registro .txt.
+
+81
+00:05:27.425 --> 00:05:29.706
+✓ Armar un mensaje cuya dirección
+coincida con /tspm/synth/*/nota
+
+82
+00:05:29.746 --> 00:05:30.975
+y la etiqueta de tipos «,ff».
+
+83
+00:05:31.025 --> 00:05:35.217
+Siguiente video: OSC-P01 · Primer mensaje:
+Protokol, Pure Data y SuperCollider
+
+84
+00:05:36.317 --> 00:05:46.717
+Siguiente: Semana 2 · Dentro de
+un mensaje: bytes, relleno y tipos

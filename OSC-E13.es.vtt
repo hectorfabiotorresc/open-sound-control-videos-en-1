@@ -1,0 +1,323 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+El tiempo dibujado
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E13 · Del UPIC a
+IanniX: tiempo dibujado
+
+3
+00:00:26.300 --> 00:00:27.350
+En esta semana
+
+4
+00:00:27.400 --> 00:00:32.450
+1 · Situar IanniX en la tradición de
+la partitura gráfica (Xenakis, UPIC).
+
+5
+00:00:32.500 --> 00:00:37.150
+2 · Crear curvas, cursores y triggers
+y configurar sus mensajes OSC.
+
+6
+00:00:37.200 --> 00:00:41.450
+3 · Escribir una partitura con
+un guion JavaScript de IanniX.
+
+7
+00:00:41.500 --> 00:00:46.550
+4 · Recibir cursores y triggers
+en SC o Pd y sonificarlos.
+
+8
+00:00:46.600 --> 00:00:51.333
+5 · Construir polirritmias con
+cursores a velocidades distintas.
+
+9
+00:00:51.983 --> 00:00:54.383
+La explicación
+
+10
+00:00:54.783 --> 00:00:56.103
+1 · De UPIC a IanniX
+
+11
+00:00:56.183 --> 00:01:01.195
+En 1977 Xenakis presentó el UPIC:
+una tableta donde se dibujaban «arcos»
+
+12
+00:01:01.235 --> 00:01:05.265
+de tiempo y altura que la
+computadora convertía en sonido.
+
+13
+00:01:05.305 --> 00:01:10.107
+IanniX, desarrollado desde 2002 en
+Francia (IanniX Association, GPL),
+
+14
+00:01:10.147 --> 00:01:15.299
+retoma la idea, pero no sintetiza:
+cada objeto gráfico envía mensajes OSC,
+
+15
+00:01:15.339 --> 00:01:17.895
+MIDI o serie a quien quiera escuchar.
+
+16
+00:01:17.935 --> 00:01:22.566
+La partitura dibuja el control;
+el sonido lo hace SC, Pd o un DAW.
+
+17
+00:01:24.167 --> 00:01:28.135
+En 3D: Una partitura IanniX en 3D:
+
+18
+00:01:28.175 --> 00:01:35.367
+los cursores recorren las curvas
+y los disparadores destellan
+
+19
+00:01:35.867 --> 00:01:37.187
+2 · Curvas, cursores y triggers
+
+20
+00:01:37.267 --> 00:01:42.622
+Tres objetos bastan. La curva es un
+trayecto (puntos, elipse, ecuación).
+
+21
+00:01:42.662 --> 00:01:45.993
+El cursor recorre una
+curva a una velocidad y
+
+22
+00:01:46.033 --> 00:01:49.290
+envía periódicamente
+su posición y su valor.
+
+23
+00:01:49.330 --> 00:01:54.010
+El trigger es un punto que se
+dispara cuando un cursor lo toca.
+
+24
+00:01:54.050 --> 00:01:56.558
+Con tres cursores a velocidades 1,
+
+25
+00:01:56.598 --> 00:02:02.067
+1,5 y 2 sobre curvas distintas tienes
+una polirritmia que se ve y se oye.
+
+26
+00:02:03.667 --> 00:02:08.074
+En tiempo real: IanniX en vivo:
+
+27
+00:02:08.114 --> 00:02:16.867
+los cursores envían /tspm/iannix/...
+y SuperCollider los toca
+
+28
+00:02:17.367 --> 00:02:18.687
+3 · El mensaje de un cursor
+
+29
+00:02:18.767 --> 00:02:22.200
+Cada objeto tiene un mensaje
+con un periodo y una URL OSC con
+
+30
+00:02:22.240 --> 00:02:26.527
+variables: setMessage current 20,
+osc://ip_out:57120/tspm/partitura/cursor/1
+
+31
+00:02:26.567 --> 00:02:28.805
+cursor_id cursor_value_x cursor_value_y.
+
+32
+00:02:28.845 --> 00:02:32.563
+Cada 20 ms IanniX reemplaza las
+variables por sus valores y envía.
+
+33
+00:02:32.603 --> 00:02:36.150
+cursor_value_x y cursor_value_y
+son la posición normalizada 0–1
+
+34
+00:02:36.190 --> 00:02:39.150
+dentro de los límites que
+fijes: listos para mapear.
+
+35
+00:02:40.750 --> 00:02:43.256
+En tiempo real: IanniX en vivo:
+
+36
+00:02:43.296 --> 00:02:49.950
+tres cursores recorren la partitura y cada
+posición viaja por OSC a SuperCollider
+
+37
+00:02:50.450 --> 00:02:51.770
+4 · Recibir la partitura
+
+38
+00:02:51.850 --> 00:02:57.428
+En SuperCollider, un OSCdef por cursor
+convierte valor_y en altura (cuantizada a
+
+39
+00:02:57.468 --> 00:03:02.835
+la pentatónica) y valor_x en paneo;
+los triggers disparan un golpe resonante.
+
+40
+00:03:02.875 --> 00:03:07.259
+En Pd, [route cursor trigger]
+reparte los dos tipos de mensaje.
+
+41
+00:03:07.299 --> 00:03:11.442
+Cada cursor es una voz:
+la forma de la curva es la melodía.
+
+42
+00:03:12.742 --> 00:03:14.062
+5 · La partitura que es un gráfico
+
+43
+00:03:14.142 --> 00:03:19.722
+csv_a_iannix.py dibuja una serie de
+datos como curva: 48 horas de temperatura
+
+44
+00:03:19.762 --> 00:03:24.903
+y humedad se vuelven dos trayectos,
+y cada hora con lluvia, un trigger.
+
+45
+00:03:24.943 --> 00:03:30.377
+La partitura es literalmente la gráfica
+de los datos, y al tocarla, se oye.
+
+46
+00:03:30.417 --> 00:03:34.942
+Es una forma de sonificación que
+además deja ver lo que suena.
+
+47
+00:03:36.542 --> 00:03:39.686
+En tiempo real: El lienzo de IanniX:
+
+48
+00:03:39.726 --> 00:03:45.742
+cada cruce del cursor con la curva
+es un mensaje /tspm/iannix/cursor
+
+49
+00:03:46.242 --> 00:03:47.562
+6 · Control externo
+
+50
+00:03:47.642 --> 00:03:50.575
+IanniX también recibe
+OSC (puerto 1234): con
+
+51
+00:03:50.615 --> 00:03:53.209
+la función onIncomingMessage del guion,
+
+52
+00:03:53.249 --> 00:03:57.398
+un mensaje externo puede cambiar
+la velocidad de los cursores,
+
+53
+00:03:57.438 --> 00:03:59.897
+mover curvas o arrancar la partitura.
+
+54
+00:03:59.937 --> 00:04:04.829
+Así la relajación del EEG o un sensor
+pueden dirigir el tempo de la obra:
+
+55
+00:04:04.869 --> 00:04:07.234
+la partitura se vuelve interactiva.
+
+56
+00:04:08.733 --> 00:04:11.133
+En resumen
+
+57
+00:04:11.633 --> 00:04:12.783
+Lo que viste
+
+58
+00:04:12.833 --> 00:04:15.822
+De UPIC a IanniX · Curvas,
+cursores y triggers
+
+59
+00:04:15.862 --> 00:04:18.850
+El mensaje de un cursor
+· Recibir la partitura
+
+60
+00:04:18.890 --> 00:04:22.050
+La partitura que es un
+gráfico · Control externo
+
+61
+00:04:22.650 --> 00:04:24.250
+Producto de la semana:
+Partitura IanniX de 2–3 minutos
+
+62
+00:04:24.350 --> 00:04:29.421
+Compón una partitura IanniX de
+2–3 min con al menos 3 cursores
+
+63
+00:04:29.461 --> 00:04:33.791
+y 6 curvas (y triggers si
+quieres) que toque SC o Pd.
+
+64
+00:04:33.831 --> 00:04:38.985
+En la plataforma deja el boceto
+con esos mínimos y 120 s o más.
+
+65
+00:04:39.025 --> 00:04:42.365
+Entrega el .iannix o el .js, el receptor,
+
+66
+00:04:42.405 --> 00:04:45.910
+una captura de la
+partitura y la grabación.
+
+67
+00:04:45.950 --> 00:04:47.700
+✓ ≥ 3 cursores, ≥ 6 curvas y ≥ 120 s.
+
+68
+00:04:47.750 --> 00:04:51.967
+Siguiente video: OSC-P13 · Una
+partitura IanniX que toca SuperCollider
+
+69
+00:04:53.067 --> 00:05:03.467
+Siguiente: Semana 14 · Blender
+escucha y Blender suena

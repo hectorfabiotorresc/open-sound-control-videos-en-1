@@ -1,0 +1,363 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+A server that sings
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E05 · SuperCollider: the
+language, the server and OSC
+
+3
+00:00:26.300 --> 00:00:27.350
+This week
+
+4
+00:00:27.400 --> 00:00:32.450
+1 · Receive OSC with OSCdef and send
+it with NetAddr.sendMsg / sendBundle.
+
+5
+00:00:32.500 --> 00:00:35.645
+2 · Explain the sclang
+↔ scsynth relationship
+
+6
+00:00:35.685 --> 00:00:37.950
+and its ports (57120 and 57110).
+
+7
+00:00:38.000 --> 00:00:42.250
+3 · Write a SynthDef with controllable,
+smoothed parameters (Lag).
+
+8
+00:00:42.300 --> 00:00:48.150
+4 · Sonify the same stream as a
+continuous voice and as a granular cloud.
+
+9
+00:00:48.200 --> 00:00:54.167
+5 · Use server latency
+(bundles) for exact timing.
+
+10
+00:00:54.817 --> 00:00:57.217
+The explanation
+
+11
+00:00:57.617 --> 00:00:58.937
+1 · Two programs talking over OSC
+
+12
+00:00:59.017 --> 00:01:01.638
+When you boot the server with s.boot,
+
+13
+00:01:01.678 --> 00:01:05.954
+sclang starts sending OSC
+messages to scsynth on port 57110:
+
+14
+00:01:05.994 --> 00:01:09.118
+/d_recv to load a SynthDef,
+/s_new to create
+
+15
+00:01:09.158 --> 00:01:11.923
+a synth, /n_set to change its controls.
+
+16
+00:01:11.963 --> 00:01:15.448
+Your code receives external
+OSC in sclang (57120)
+
+17
+00:01:15.488 --> 00:01:18.253
+and decides what to send to the server.
+
+18
+00:01:18.293 --> 00:01:21.817
+Any other program could
+talk to scsynth directly.
+
+19
+00:01:23.417 --> 00:01:26.182
+In 3D: An OSC network: Pure Data,
+
+20
+00:01:26.222 --> 00:01:29.922
+SuperCollider, JUCE,
+Python, Unity, Blender,
+
+21
+00:01:29.962 --> 00:01:33.617
+IanniX and TouchDesigner
+talk to each other
+
+22
+00:01:34.117 --> 00:01:35.437
+2 · OSCdef: listening to an address
+
+23
+00:01:35.517 --> 00:01:39.782
+OSCdef(\key, function, '/address')
+registers a function that runs on each
+
+24
+00:01:39.822 --> 00:01:43.616
+message. msg[0] is the address
+and msg[1], msg[2]… the arguments.
+
+25
+00:01:43.656 --> 00:01:47.627
+The first argument \key lets you
+redefine it without duplicating it.
+
+26
+00:01:47.667 --> 00:01:50.734
+To see everything that arrives,
+OSCFunc.trace(true).
+
+27
+00:01:52.033 --> 00:01:53.353
+3 · A controllable SynthDef
+
+28
+00:01:53.433 --> 00:01:59.485
+The SynthDef defines the voice and its
+named controls (freq, amp, cutoff, res,
+
+29
+00:01:59.525 --> 00:02:05.264
+pan). .lag(0.05) on each control smooths
+the jumps with a one-pole filter:
+
+30
+00:02:05.304 --> 00:02:09.403
+the course's same smoothing,
+k = 1 − e^(−2π·fc/rate).
+
+31
+00:02:09.443 --> 00:02:13.816
+So data arriving 10 times per
+second produces no clicks.
+
+32
+00:02:15.417 --> 00:02:24.617
+In real time: TouchDesigner: a reactor
+of light pulsing with every UDP packet
+
+33
+00:02:25.117 --> 00:02:26.437
+4 · The same stream, two sounds
+
+34
+00:02:26.517 --> 00:02:31.593
+With the same data you can make a
+continuous voice (the data moves the
+
+35
+00:02:31.633 --> 00:02:37.147
+frequency) or a granular cloud: the
+data controls how many grains per second
+
+36
+00:02:37.187 --> 00:02:41.605
+are born (dens, from 0.5 to 40,
+exponential) and their pitch.
+
+37
+00:02:41.645 --> 00:02:47.452
+The first sounds like a line; the second
+like a texture that thickens and thins.
+
+38
+00:02:47.492 --> 00:02:52.900
+It's the difference between the course's
+“smooth” and “granular” mappings.
+
+39
+00:02:54.500 --> 00:03:05.700
+In real time: TouchDesigner: a spectral
+tunnel reacting to SuperCollider's sound
+
+40
+00:03:06.200 --> 00:03:07.520
+5 · Grains with TGrains or short Synths
+
+41
+00:03:07.600 --> 00:03:10.025
+There are two ways to make grains.
+
+42
+00:03:10.065 --> 00:03:15.172
+Inside the server, with GrainSin or
+TGrains triggered by Dust.ar(dens).
+
+43
+00:03:15.212 --> 00:03:20.174
+From the language, creating one
+short Synth per grain with a Routine;
+
+44
+00:03:20.214 --> 00:03:22.639
+each one is an /s_new in a bundle.
+
+45
+00:03:22.679 --> 00:03:27.608
+The first is more efficient; the
+second lets you control each grain.
+
+46
+00:03:28.908 --> 00:03:30.228
+6 · Talking to the server directly
+
+47
+00:03:30.308 --> 00:03:32.434
+scsynth doesn't need sclang:
+
+48
+00:03:32.474 --> 00:03:38.005
+any program can send it /s_new name
+id action target controls… on 57110.
+
+49
+00:03:38.045 --> 00:03:42.105
+Python, Pd or JUCE can play
+already-loaded SynthDefs.
+
+50
+00:03:42.145 --> 00:03:45.819
+This is the message that
+creates a voice with id
+
+51
+00:03:45.859 --> 00:03:49.108
+1000 at the tail of group 1 with freq 440.
+
+52
+00:03:50.708 --> 00:03:53.387
+In real time: IanniX live:
+
+53
+00:03:53.427 --> 00:03:59.908
+three cursors travel their curves
+and SuperCollider plays them
+
+54
+00:04:00.408 --> 00:04:01.728
+7 · Latency and bundles
+
+55
+00:04:01.808 --> 00:04:05.472
+s.latency (0.2 s by
+default) makes sclang send
+
+56
+00:04:05.512 --> 00:04:09.015
+the server bundles with
+timetag now + 0.2 s.
+
+57
+00:04:09.055 --> 00:04:14.168
+The server runs them at the exact
+instant, with sample accuracy.
+
+58
+00:04:14.208 --> 00:04:19.240
+If you receive a clock pulse over
+OSC and want to play in time,
+
+59
+00:04:19.280 --> 00:04:22.703
+use s.bind { … } or
+s.makeBundle(s.latency,
+
+60
+00:04:22.743 --> 00:04:25.400
+{ … }) instead of doing it “now”.
+
+61
+00:04:26.900 --> 00:04:29.300
+To sum up
+
+62
+00:04:29.800 --> 00:04:30.950
+What you saw
+
+63
+00:04:31.000 --> 00:04:33.901
+Two programs talking over OSC ·
+OSCdef: listening to an address
+
+64
+00:04:33.941 --> 00:04:36.375
+A controllable SynthDef ·
+The same stream, two sounds
+
+65
+00:04:36.415 --> 00:04:39.549
+Grains with TGrains or short Synths
+· Talking to the server directly
+
+66
+00:04:39.589 --> 00:04:41.092
+Latency and bundles
+
+67
+00:04:41.692 --> 00:04:43.292
+Product of the week: SynthDef +
+OSCdef: smooth and granular versions
+
+68
+00:04:43.392 --> 00:04:47.316
+Write a SynthDef and the OSCdefs
+that sonify a data stream,
+
+69
+00:04:47.356 --> 00:04:51.145
+in two versions: “smooth”
+(continuous voice with Lag) and
+
+70
+00:04:51.185 --> 00:04:54.639
+“granular” (a cloud whose
+density follows the data).
+
+71
+00:04:54.679 --> 00:04:57.864
+On the platform leave
+both configurations saved.
+
+72
+00:04:57.904 --> 00:05:00.552
+Hand in the .scd and the two recordings.
+
+73
+00:05:00.592 --> 00:05:02.369
+✓ Save at least 2 distinct mapping
+
+74
+00:05:02.409 --> 00:05:04.668
+configurations that
+together control: freq,
+
+75
+00:05:04.708 --> 00:05:05.942
+dens.
+
+76
+00:05:05.992 --> 00:05:07.742
+✓ Use the curves: granular.
+
+77
+00:05:07.792 --> 00:05:12.008
+Next video: OSC-P05 · A smooth and a
+granular sonification of the same stream
+
+78
+00:05:13.108 --> 00:05:23.508
+Next: Week 6 · Open data,
+normalization and time

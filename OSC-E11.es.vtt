@@ -1,0 +1,418 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+La mente como señal
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E11 · Escuchar el cerebro:
+EEG, bandas y ética
+
+3
+00:00:26.300 --> 00:00:27.350
+En esta semana
+
+4
+00:00:27.400 --> 00:00:31.385
+1 · Describir las bandas
+del EEG y lo que puede
+
+5
+00:00:31.425 --> 00:00:34.850
+y no puede decir una diadema de consumo.
+
+6
+00:00:34.900 --> 00:00:38.301
+2 · Recibir bandas por OSC
+(Mind Monitor, OpenBCI,
+
+7
+00:00:38.341 --> 00:00:40.750
+BrainFlow) y llevarlas a /tspm/bci.
+
+8
+00:00:40.800 --> 00:00:45.050
+3 · Calcular potencias relativas e
+índices de atención y relajación.
+
+9
+00:00:45.100 --> 00:00:46.859
+4 · Usar los artefactos (parpadeo,
+
+10
+00:00:46.899 --> 00:00:50.550
+mandíbula) como disparadores sin
+confundirlos con actividad cerebral.
+
+11
+00:00:50.600 --> 00:00:53.176
+5 · Redactar consentimiento informado y
+
+12
+00:00:53.216 --> 00:00:56.167
+protocolo de almacenamiento
+y anonimización.
+
+13
+00:00:56.817 --> 00:00:59.217
+La explicación
+
+14
+00:00:59.617 --> 00:01:00.937
+1 · Qué mide un EEG
+
+15
+00:01:01.017 --> 00:01:04.331
+Los electrodos captan
+microvoltios producidos por la
+
+16
+00:01:04.371 --> 00:01:07.363
+actividad sincronizada
+de millones de neuronas.
+
+17
+00:01:07.403 --> 00:01:09.621
+Esa señal se describe por bandas de
+
+18
+00:01:09.661 --> 00:01:12.524
+frecuencia: delta (0,5–4
+Hz, sueño profundo),
+
+19
+00:01:12.564 --> 00:01:17.297
+theta (4–8 Hz, somnolencia), alfa (8–13
+Hz, relajación con ojos cerrados),
+
+20
+00:01:17.337 --> 00:01:21.555
+beta (13–30 Hz, concentración y
+actividad) y gamma (más de 30 Hz).
+
+21
+00:01:21.595 --> 00:01:24.909
+Una diadema de 4 electrodos
+secos no «lee la mente»:
+
+22
+00:01:24.949 --> 00:01:27.400
+mide tendencias gruesas y mucho ruido.
+
+23
+00:01:29.000 --> 00:01:33.860
+En 3D: Las cinco bandas
+del EEG como aurora sobre
+
+24
+00:01:33.900 --> 00:01:38.200
+la cabeza: delta, theta,
+alfa, beta y gamma
+
+25
+00:01:38.700 --> 00:01:40.020
+2 · Del dispositivo a /tspm/bci
+
+26
+00:01:40.100 --> 00:01:44.246
+Mind Monitor envía las bandas de la
+Muse como /muse/elements/alpha_absolute
+
+27
+00:01:44.286 --> 00:01:47.203
+(en escala logarítmica,
+por electrodo o promediadas).
+
+28
+00:01:47.243 --> 00:01:50.105
+La OpenBCI GUI las envía
+desde su widget Networking.
+
+29
+00:01:50.145 --> 00:01:52.393
+BrainFlow lee muchas placas desde Python.
+
+30
+00:01:52.433 --> 00:01:56.411
+El puente del curso (puente_bci.py)
+las convierte en potencias relativas
+
+31
+00:01:56.451 --> 00:01:57.695
+0–1 y las publica como
+
+32
+00:01:57.735 --> 00:01:59.258
+/tspm/bci/banda/<banda>, más
+
+33
+00:01:59.298 --> 00:02:00.542
+/tspm/bci/atencion,
+
+34
+00:02:00.582 --> 00:02:03.317
+/relajacion y los eventos
+/parpadeo y /mandibula.
+
+35
+00:02:04.617 --> 00:02:05.937
+3 · Potencia relativa e índices
+
+36
+00:02:06.017 --> 00:02:10.574
+La potencia absoluta varía
+mucho entre personas y sesiones;
+
+37
+00:02:10.614 --> 00:02:16.027
+la relativa (cada banda dividida por
+la suma de todas) es más estable.
+
+38
+00:02:16.067 --> 00:02:21.792
+El curso usa dos índices clásicos:
+atención = r/(1 + r) con r = β/(α + θ),
+
+39
+00:02:21.832 --> 00:02:25.142
+y relajación = r/(1 +
+r) con r = α/(β + θ).
+
+40
+00:02:25.182 --> 00:02:26.622
+Ambos van de 0 a 1.
+
+41
+00:02:26.662 --> 00:02:32.817
+Son indicadores aproximados, útiles para
+sonificar tendencias, no diagnósticos.
+
+42
+00:02:34.417 --> 00:02:40.046
+En tiempo real: IanniX:
+una partitura hecha de datos;
+
+43
+00:02:40.086 --> 00:02:43.617
+cada curva es una serie que suena
+
+44
+00:02:44.117 --> 00:02:45.437
+4 · Tres estados, tres perfiles
+
+45
+00:02:45.517 --> 00:02:50.434
+El simulador del curso genera perfiles
+típicos: «relajado» con alfa alta,
+
+46
+00:02:50.474 --> 00:02:55.798
+«concentrado» con beta alta y alfa baja,
+«somnoliento» con theta y delta altas.
+
+47
+00:02:55.838 --> 00:02:59.939
+Clasifica un registro comparando
+su promedio con cada perfil.
+
+48
+00:02:59.979 --> 00:03:03.606
+Con un registro real, los
+perfiles se calibran con dos
+
+49
+00:03:03.646 --> 00:03:07.109
+minutos de ojos cerrados
+y dos de una tarea mental.
+
+50
+00:03:08.408 --> 00:03:09.728
+5 · Artefactos: ruido que sirve
+
+51
+00:03:09.808 --> 00:03:13.623
+Parpadear, apretar la mandíbula,
+moverse o la red eléctrica (60
+
+52
+00:03:13.663 --> 00:03:17.355
+Hz en Colombia) generan señales
+mucho más grandes que el EEG.
+
+53
+00:03:17.395 --> 00:03:19.007
+Para un análisis son ruido;
+
+54
+00:03:19.047 --> 00:03:22.740
+para una pieza pueden ser
+disparadores voluntarios y fiables:
+
+55
+00:03:22.780 --> 00:03:26.166
+Mind Monitor detecta
+/muse/elements/blink y /jaw_clench.
+
+56
+00:03:26.206 --> 00:03:29.816
+Úsalos, pero nunca los presentes
+como «actividad cerebral».
+
+57
+00:03:31.417 --> 00:03:42.617
+En 3D: El sistema completo: todos los
+nodos alimentan un mismo núcleo de sonido
+
+58
+00:03:43.117 --> 00:03:44.437
+6 · Sonificar el EEG
+
+59
+00:03:44.517 --> 00:03:49.110
+Väljamäe y colegas (2013) revisaron
+decenas de sonificaciones de EEG:
+
+60
+00:03:49.150 --> 00:03:54.078
+las más claras asignan pocas bandas a
+parámetros perceptualmente separados
+
+61
+00:03:54.118 --> 00:03:58.577
+(alfa a la altura, beta al brillo
+o al filtro, theta a la densidad)
+
+62
+00:03:58.617 --> 00:04:01.598
+y suavizan mucho,
+porque las bandas fluctúan.
+
+63
+00:04:01.638 --> 00:04:05.734
+Una sola banda bien mapeada se
+oye mejor que cinco mezcladas.
+
+64
+00:04:07.333 --> 00:04:10.986
+En tiempo real: TouchDesigner:
+
+65
+00:04:11.026 --> 00:04:18.533
+la aurora sigue las bandas
+/tspm/bci/banda/* del EEG simulado
+
+66
+00:04:19.033 --> 00:04:20.353
+7 · Ética: datos que son la persona
+
+67
+00:04:20.433 --> 00:04:23.168
+Las señales cerebrales
+son datos biométricos
+
+68
+00:04:23.208 --> 00:04:25.816
+sensibles (en Colombia, Ley 1581 de 2012).
+
+69
+00:04:25.856 --> 00:04:30.482
+Antes de registrar: consentimiento
+informado por escrito, finalidad clara,
+
+70
+00:04:30.522 --> 00:04:35.023
+anonimización (un código, no el nombre),
+almacenamiento local y cifrado,
+
+71
+00:04:35.063 --> 00:04:38.554
+nada en la nube, plazo de
+borrado y derecho a retirarse.
+
+72
+00:04:38.594 --> 00:04:43.094
+Ienca y Andorno (2017) proponen
+neuroderechos como la privacidad mental.
+
+73
+00:04:43.134 --> 00:04:47.233
+En este curso, nada se sube y el
+simulador es siempre una opción.
+
+74
+00:04:48.733 --> 00:04:51.133
+En resumen
+
+75
+00:04:51.633 --> 00:04:52.783
+Lo que viste
+
+76
+00:04:52.833 --> 00:04:55.330
+Qué mide un EEG · Del
+dispositivo a /tspm/bci
+
+77
+00:04:55.370 --> 00:04:58.544
+Potencia relativa e índices
+· Tres estados, tres perfiles
+
+78
+00:04:58.584 --> 00:05:01.137
+Artefactos: ruido que
+sirve · Sonificar el EEG
+
+79
+00:05:01.177 --> 00:05:02.925
+Ética: datos que son la persona
+
+80
+00:05:03.525 --> 00:05:05.125
+Producto de la semana: Sonificación
+de EEG con protocolo ético
+
+81
+00:05:05.225 --> 00:05:10.522
+Sonifica las bandas del EEG (registro real
+con consentimiento firmado, o simulado)
+
+82
+00:05:10.562 --> 00:05:15.469
+con al menos 3 bandas a parámetros
+distintos y un artefacto como disparador.
+
+83
+00:05:15.509 --> 00:05:19.570
+En la plataforma completa el
+protocolo ético y deja los mapeos.
+
+84
+00:05:19.610 --> 00:05:22.954
+Entrega el código del receptor,
+el audio (60–120 s),
+
+85
+00:05:22.994 --> 00:05:27.185
+el consentimiento (sin datos
+personales) y el protocolo de datos.
+
+86
+00:05:27.225 --> 00:05:28.975
+✓ Al menos 3 bandas mapeadas
+a parámetros distintos.
+
+87
+00:05:29.025 --> 00:05:30.775
+✓ Campos completos: consentimiento,
+anonimizacion, almacenamiento, finalidad.
+
+88
+00:05:30.825 --> 00:05:35.008
+Siguiente video: OSC-P11 ·
+Sonificar EEG simulado y real
+
+89
+00:05:36.108 --> 00:05:46.508
+Siguiente: Semana 12 ·
+El DAW como servidor OSC

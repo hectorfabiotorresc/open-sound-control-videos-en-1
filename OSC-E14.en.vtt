@@ -1,0 +1,333 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+The scene listens
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E14 · Blender listens
+and Blender sounds
+
+3
+00:00:26.300 --> 00:00:27.350
+This week
+
+4
+00:00:27.400 --> 00:00:30.449
+1 · Receive OSC in Blender
+without blocking the
+
+5
+00:00:30.489 --> 00:00:33.250
+UI (non-blocking socket + bpy.app.timers).
+
+6
+00:00:33.300 --> 00:00:37.550
+2 · Send positions and
+collisions from a frame handler.
+
+7
+00:00:37.600 --> 00:00:41.050
+3 · Turn a dataset into keyframes.
+
+8
+00:00:41.100 --> 00:00:44.550
+4 · Sonify collisions with physical
+parameters (speed, height).
+
+9
+00:00:44.600 --> 00:00:49.333
+5 · Sync sound with the rendered video.
+
+10
+00:00:49.983 --> 00:00:52.383
+The explanation
+
+11
+00:00:52.783 --> 00:00:54.103
+1 · Two directions
+
+12
+00:00:54.183 --> 00:00:56.581
+OSC → Blender: a data stream moves,
+
+13
+00:00:56.621 --> 00:00:58.252
+scales or colors objects
+
+14
+00:00:58.292 --> 00:01:00.272
+(/tspm/escena/obj/<name>/pos,
+
+15
+00:01:00.312 --> 00:01:01.569
+/tspm/datos/…).
+
+16
+00:01:01.609 --> 00:01:06.933
+Blender → OSC: each frame sends the
+objects' positions and, when they bounce,
+
+17
+00:01:06.973 --> 00:01:09.579
+a collision with its speed and height.
+
+18
+00:01:09.619 --> 00:01:14.983
+The first is 3D data visualization;
+the second, sonification of an animation.
+
+19
+00:01:16.583 --> 00:01:18.300
+In real time: Blender: every
+collision in the simulation
+
+20
+00:01:18.340 --> 00:01:19.658
+goes out as /tspm/escena/choque and sounds
+
+21
+00:01:20.158 --> 00:01:21.478
+2 · Don't freeze Blender
+
+22
+00:01:21.558 --> 00:01:26.095
+A socket waiting for data
+(blocking recv) freezes Blender.
+
+23
+00:01:26.135 --> 00:01:28.778
+And the bpy API isn't thread-safe.
+
+24
+00:01:28.818 --> 00:01:32.723
+The course solution:
+a non-blocking socket read 60
+
+25
+00:01:32.763 --> 00:01:36.353
+times per second from
+bpy.app.timers.register.
+
+26
+00:01:36.393 --> 00:01:42.193
+Each time the packet queue is drained,
+decoded and applied to the objects.
+
+27
+00:01:42.233 --> 00:01:45.941
+The function returns the
+interval to run again.
+
+28
+00:01:47.542 --> 00:01:58.742
+In 3D: The complete system:
+every node feeds one sound core
+
+29
+00:01:59.242 --> 00:02:00.562
+3 · The animation speaks
+
+30
+00:02:00.642 --> 00:02:05.147
+bpy.app.handlers.frame_change_post
+runs a function after each frame.
+
+31
+00:02:05.187 --> 00:02:10.159
+There the evaluated position of each
+object is read (through the depsgraph,
+
+32
+00:02:10.199 --> 00:02:13.434
+so it works with physics
+and modifiers) and sent.
+
+33
+00:02:13.474 --> 00:02:16.842
+A collision is detected
+without the physics engine:
+
+34
+00:02:16.882 --> 00:02:21.921
+when vertical velocity goes from falling
+fast to rising, there was a bounce;
+
+35
+00:02:21.961 --> 00:02:24.234
+its magnitude is the impact speed.
+
+36
+00:02:25.533 --> 00:02:26.853
+4 · One collision, one sound
+
+37
+00:02:26.933 --> 00:02:33.847
+/tspm/escena/choque s f f carries the
+object's name, impact speed and height.
+
+38
+00:02:33.887 --> 00:02:36.285
+A good mapping is physical:
+
+39
+00:02:36.325 --> 00:02:42.155
+speed controls amplitude and
+brightness (a hard hit is brighter),
+
+40
+00:02:42.195 --> 00:02:47.212
+the object picks the timbre
+and bounce height the pitch.
+
+41
+00:02:47.252 --> 00:02:52.941
+So what is seen and heard coincide:
+Chion called it synchresis.
+
+42
+00:02:54.542 --> 00:02:59.257
+In real time: TouchDesigner
+receives the scene
+
+43
+00:02:59.297 --> 00:03:03.742
+positions and draws
+them as a constellation
+
+44
+00:03:04.242 --> 00:03:05.562
+5 · Data becoming animation
+
+45
+00:03:05.642 --> 00:03:10.911
+csv_a_keyframes.py creates one bar per
+CSV column and one keyframe per row:
+
+46
+00:03:10.951 --> 00:03:14.168
+temperature rises and
+falls in animation time.
+
+47
+00:03:14.208 --> 00:03:17.070
+Since each bar is named after its column,
+
+48
+00:03:17.110 --> 00:03:22.026
+recibir_osc.py can later move it
+live with /tspm/datos/clima/<column>.
+
+49
+00:03:22.066 --> 00:03:27.234
+The same scene works as an animated
+chart or as a real-time installation.
+
+50
+00:03:28.833 --> 00:03:31.598
+In 3D: An OSC network: Pure Data,
+
+51
+00:03:31.638 --> 00:03:35.338
+SuperCollider, JUCE,
+Python, Unity, Blender,
+
+52
+00:03:35.378 --> 00:03:39.033
+IanniX and TouchDesigner
+talk to each other
+
+53
+00:03:39.533 --> 00:03:40.853
+6 · Synced render and sound
+
+54
+00:03:40.933 --> 00:03:46.538
+During rendering, Blender doesn't run
+in real time: a frame can take seconds.
+
+55
+00:03:46.578 --> 00:03:51.303
+So, for the final video,
+enviar_osc.py logs collisions with their
+
+56
+00:03:51.343 --> 00:03:56.215
+time in a CSV (REGISTRO), and
+sonificar_registro.py synthesizes the
+
+57
+00:03:56.255 --> 00:04:00.467
+audio from that log and joins
+it to the video with ffmpeg.
+
+58
+00:04:00.507 --> 00:04:03.733
+Live, the same script
+sends OSC on the spot.
+
+59
+00:04:05.233 --> 00:04:07.633
+To sum up
+
+60
+00:04:08.133 --> 00:04:09.283
+What you saw
+
+61
+00:04:09.333 --> 00:04:11.857
+Two directions · Don't freeze Blender
+
+62
+00:04:11.897 --> 00:04:15.114
+The animation speaks ·
+One collision, one sound
+
+63
+00:04:15.154 --> 00:04:18.550
+Data becoming animation
+· Synced render and sound
+
+64
+00:04:19.150 --> 00:04:20.750
+Product of the week: OSC-driven
+animation and a sounding scene
+
+65
+00:04:20.850 --> 00:04:24.264
+Make a 20–40 s animation
+driven by OSC (data,
+
+66
+00:04:24.304 --> 00:04:27.871
+sensor or EEG) and a
+scene that sends positions
+
+67
+00:04:27.911 --> 00:04:30.634
+and collisions sonified in SC or Pd.
+
+68
+00:04:30.674 --> 00:04:36.161
+On the platform leave a scene with
+at least 3 objects and 20 collisions.
+
+69
+00:04:36.201 --> 00:04:41.610
+Hand in the .blend, the scripts,
+the receiver and the video with sound.
+
+70
+00:04:41.650 --> 00:04:43.400
+✓ ≥ 3 objects and ≥ 20
+sonified collisions.
+
+71
+00:04:43.450 --> 00:04:47.633
+Next video: OSC-P14 · Animation
+by OSC and collisions that sound
+
+72
+00:04:48.733 --> 00:04:59.133
+Next: Week 15 · The game as an instrument

@@ -1,0 +1,368 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+The invisible signal
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E01 · From MIDI to the
+network: the birth of OSC
+
+3
+00:00:26.300 --> 00:00:27.350
+This week
+
+4
+00:00:27.400 --> 00:00:31.241
+1 · Explain what problem
+OSC solved compared with
+
+5
+00:00:31.281 --> 00:00:34.450
+MIDI 1.0 and how it relates to MIDI 2.0.
+
+6
+00:00:34.500 --> 00:00:39.950
+2 · Recognize the parts of a message:
+address, type tag and arguments.
+
+7
+00:00:40.000 --> 00:00:46.250
+3 · Place the senders, receivers, ports
+and monitors of an OSC system on a map.
+
+8
+00:00:46.300 --> 00:00:51.750
+4 · Send a message and capture it
+in a monitor (Protokol or oscdump).
+
+9
+00:00:51.800 --> 00:00:57.750
+5 · Use the course's address
+and port convention (/tspm).
+
+10
+00:00:58.400 --> 00:01:00.800
+The explanation
+
+11
+00:01:01.200 --> 00:01:02.520
+1 · From MIDI to OSC
+
+12
+00:01:02.600 --> 00:01:05.920
+MIDI 1.0 (1983) connected
+synthesizers through a
+
+13
+00:01:05.960 --> 00:01:09.141
+31.25 kbit/s serial cable
+with 7-bit messages.
+
+14
+00:01:09.181 --> 00:01:12.011
+It worked so well that it is still alive,
+
+15
+00:01:12.051 --> 00:01:16.001
+but its numbers are small and
+its messages have no names.
+
+16
+00:01:16.041 --> 00:01:21.602
+In 1997 Matthew Wright and Adrian Freed
+presented Open SoundControl at the ICMC:
+
+17
+00:01:21.642 --> 00:01:25.873
+messages with hierarchical names,
+32-bit integers and floats,
+
+18
+00:01:25.913 --> 00:01:27.833
+travelling over the network.
+
+19
+00:01:27.873 --> 00:01:32.983
+The 1.0 specification was published
+in 2002 and the 1.1 proposal in 2009.
+
+20
+00:01:34.283 --> 00:01:35.603
+2 · What changes
+
+21
+00:01:35.683 --> 00:01:38.468
+The difference is not just resolution.
+
+22
+00:01:38.508 --> 00:01:44.711
+In MIDI the meaning of a number depends on
+an agreed table (controller 7 is volume);
+
+23
+00:01:44.751 --> 00:01:49.394
+in OSC the message says what it
+is: /tspm/synth/a/corte 1200.0.
+
+24
+00:01:49.434 --> 00:01:54.300
+OSC does not define transport or
+meanings: it is a content format.
+
+25
+00:01:54.340 --> 00:01:59.691
+That is why it works the same for a
+synthesizer, an animation or a game.
+
+26
+00:02:01.292 --> 00:02:12.492
+In 3D: The complete system:
+every node feeds one sound core
+
+27
+00:02:12.992 --> 00:02:14.312
+3 · A message from the inside
+
+28
+00:02:14.392 --> 00:02:19.191
+A message has three parts, always
+aligned to 4 bytes: the address
+
+29
+00:02:19.231 --> 00:02:23.881
+(zero-terminated text), the type
+tag starting with a comma (,ff
+
+30
+00:02:23.921 --> 00:02:27.826
+= two floats) and the
+arguments in big-endian binary.
+
+31
+00:02:27.866 --> 00:02:33.038
+Here you see /tspm/synth/a/nota with
+440.0 and 0.5: 32 bytes in total.
+
+32
+00:02:33.078 --> 00:02:35.609
+In week 2 you'll write it by hand.
+
+33
+00:02:36.908 --> 00:02:38.228
+4 · Who sends, who listens
+
+34
+00:02:38.308 --> 00:02:41.054
+An OSC system is a network of nodes.
+
+35
+00:02:41.094 --> 00:02:47.090
+Each receiver listens on a UDP port
+(SuperCollider on 57120, Pure Data on 9000
+
+36
+00:02:47.130 --> 00:02:52.972
+in this course) and each sender needs
+to know the destination's IP and port.
+
+37
+00:02:53.012 --> 00:02:56.377
+The same program can
+be sender and receiver.
+
+38
+00:02:56.417 --> 00:03:01.525
+The monitor is just another receiver
+that only shows what arrives.
+
+39
+00:03:03.125 --> 00:03:05.890
+In 3D: An OSC network: Pure Data,
+
+40
+00:03:05.930 --> 00:03:09.630
+SuperCollider, JUCE,
+Python, Unity, Blender,
+
+41
+00:03:09.670 --> 00:03:13.325
+IanniX and TouchDesigner
+talk to each other
+
+42
+00:03:13.825 --> 00:03:15.145
+5 · The ecosystem
+
+43
+00:03:15.225 --> 00:03:20.605
+OSC is spoken by synthesis environments
+(Pure Data, SuperCollider, Max, Sonic Pi),
+
+44
+00:03:20.645 --> 00:03:25.893
+languages (Python, C++ with JUCE, C# in
+Unity), control surfaces (TouchOSC, Open
+
+45
+00:03:25.933 --> 00:03:28.934
+Stage Control), sensors
+(phones, ESP32, camera
+
+46
+00:03:28.974 --> 00:03:31.314
+with MediaPipe, EEG headbands), DAWs
+
+47
+00:03:31.354 --> 00:03:36.602
+(Ableton with AbletonOSC, Bitwig, Ardour,
+QLab; Logic Pro through a plugin or an
+
+48
+00:03:36.642 --> 00:03:40.700
+OSC → MIDI bridge) and media
+(IanniX, Blender, TouchDesigner).
+
+49
+00:03:40.740 --> 00:03:44.442
+This course goes through all
+of them with one namespace.
+
+50
+00:03:46.042 --> 00:03:48.720
+In real time: IanniX live:
+
+51
+00:03:48.760 --> 00:03:55.242
+three cursors travel their curves
+and SuperCollider plays them
+
+52
+00:03:55.742 --> 00:03:57.062
+6 · The course convention
+
+53
+00:03:57.142 --> 00:04:01.379
+So that any node can replace another,
+all examples use the /tspm space:
+
+54
+00:04:01.419 --> 00:04:05.655
+/tspm/datos/… for normalized data,
+/tspm/synth/<voice>/… for synthesis,
+
+55
+00:04:05.695 --> 00:04:09.389
+/tspm/sensor/…, /tspm/bci/…,
+/tspm/escena/… and /tspm/juego/….
+
+56
+00:04:09.429 --> 00:04:13.525
+The pattern /tspm/synth/*/freq
+reaches the frequency of every voice.
+
+57
+00:04:15.125 --> 00:04:19.500
+In real time: TouchDesigner in real time:
+
+58
+00:04:19.540 --> 00:04:26.325
+every /tspm address that arrives
+lights up in the constellation
+
+59
+00:04:26.825 --> 00:04:28.145
+7 · First, look
+
+60
+00:04:28.225 --> 00:04:32.944
+The golden rule: before sonifying,
+look at what arrives.
+
+61
+00:04:32.984 --> 00:04:36.852
+Open a monitor on the
+destination port, send a
+
+62
+00:04:36.892 --> 00:04:40.591
+message and check address,
+types and values.
+
+63
+00:04:40.631 --> 00:04:43.820
+Half of OSC problems are a wrong port,
+
+64
+00:04:43.860 --> 00:04:50.233
+a wrong IP or a 440 that was an integer
+when the receiver expected a float.
+
+65
+00:04:51.733 --> 00:04:54.133
+To sum up
+
+66
+00:04:54.633 --> 00:04:55.783
+What you saw
+
+67
+00:04:55.833 --> 00:04:58.035
+From MIDI to OSC · What changes
+
+68
+00:04:58.075 --> 00:05:01.651
+A message from the inside
+· Who sends, who listens
+
+69
+00:05:01.691 --> 00:05:04.326
+The ecosystem · The course convention
+
+70
+00:05:04.366 --> 00:05:05.925
+First, look
+
+71
+00:05:06.525 --> 00:05:08.125
+Product of the week:
+Ecosystem map and first message
+
+72
+00:05:08.225 --> 00:05:13.930
+Draw (on paper or in a diagram tool)
+your system's map: which programs send,
+
+73
+00:05:13.970 --> 00:05:16.424
+which receive and on which ports.
+
+74
+00:05:16.464 --> 00:05:19.902
+On the platform leave a
+note message built for
+
+75
+00:05:19.942 --> 00:05:22.925
+any voice (/tspm/synth/<voice>/nota ff).
+
+76
+00:05:22.965 --> 00:05:27.385
+Hand in the Protokol screenshot
+and the .txt log on Moodle.
+
+77
+00:05:27.425 --> 00:05:30.975
+✓ Build a message whose address matches
+/tspm/synth/*/nota and the type tag “,ff”.
+
+78
+00:05:31.025 --> 00:05:35.217
+Next video: OSC-P01 · First message:
+Protokol, Pure Data and SuperCollider
+
+79
+00:05:36.317 --> 00:05:46.717
+Next: Week 2 · Inside a message:
+bytes, padding and types

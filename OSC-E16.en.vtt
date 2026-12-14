@@ -1,0 +1,310 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+Let your data sound
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E16 · Final project:
+architecture, log and defence
+
+3
+00:00:26.300 --> 00:00:27.350
+This week
+
+4
+00:00:27.400 --> 00:00:32.450
+1 · Design and build an OSC
+system of at least three nodes.
+
+5
+00:00:32.500 --> 00:00:37.150
+2 · Document nodes, ports,
+namespace and start-up order.
+
+6
+00:00:37.200 --> 00:00:41.450
+3 · Justify mappings with
+perceptual and material criteria.
+
+7
+00:00:41.500 --> 00:00:46.950
+4 · Declare AI use and apply
+the data ethics protocol.
+
+8
+00:00:47.000 --> 00:00:51.458
+5 · Present and defend the working system.
+
+9
+00:00:52.108 --> 00:00:54.508
+The explanation
+
+10
+00:00:54.908 --> 00:00:56.228
+1 · Three example projects
+
+11
+00:00:56.308 --> 00:01:00.631
+The 12_Proyectos_integrados
+folder has three complete systems,
+
+12
+00:01:00.671 --> 00:01:04.079
+to inspire you and to see
+how they're documented:
+
+13
+00:01:04.119 --> 00:01:09.709
+an installation that sonifies and animates
+climate data (Python → SC + Blender),
+
+14
+00:01:09.749 --> 00:01:14.705
+a performance where EEG drives an
+IanniX score played by SuperCollider,
+
+15
+00:01:14.745 --> 00:01:19.108
+and a Unity game whose events
+sound in Pd and show in Blender.
+
+16
+00:01:20.708 --> 00:01:29.908
+In real time: TouchDesigner as a VJ stage:
+/tspm/mapeo switches visual worlds
+
+17
+00:01:30.408 --> 00:01:31.728
+2 · The node diagram
+
+18
+00:01:31.808 --> 00:01:38.140
+The project's most useful document is
+the diagram: each node with its program,
+
+19
+00:01:38.180 --> 00:01:43.450
+IP and listening port; each arrow
+with the addresses that travel.
+
+20
+00:01:43.490 --> 00:01:48.270
+With it anyone can set up the
+system, and you can debug it.
+
+21
+00:01:48.310 --> 00:01:54.191
+Use it also to decide the start-up
+order: receivers first, senders last.
+
+22
+00:01:55.792 --> 00:02:06.992
+In 3D: The complete system:
+every node feeds one sound core
+
+23
+00:02:07.492 --> 00:02:08.812
+3 · Mappings you can defend
+
+24
+00:02:08.892 --> 00:02:13.844
+At the defense you'll be asked why
+each datum goes to each parameter.
+
+25
+00:02:13.884 --> 00:02:17.969
+A good answer speaks of
+perception (pitch is logarithmic,
+
+26
+00:02:18.009 --> 00:02:23.902
+the ear separates pitch and timbre better
+than two pitches), metaphor (more depth,
+
+27
+00:02:23.942 --> 00:02:28.315
+lower) and material (what question
+the sonification answers).
+
+28
+00:02:28.355 --> 00:02:33.275
+Show the same datum with two mappings
+and explain why you chose one.
+
+29
+00:02:34.575 --> 00:02:35.895
+4 · The log
+
+30
+00:02:35.975 --> 00:02:40.791
+The log gathers everything: title and
+members, description, namespace (table
+
+31
+00:02:40.831 --> 00:02:45.392
+of addresses, types and ranges),
+mappings, decisions with their reasons,
+
+32
+00:02:45.432 --> 00:02:50.056
+tests carried out, repository, video,
+AI use declaration, ethics protocol
+
+33
+00:02:50.096 --> 00:02:54.082
+(if there are personal or biometric
+data) and final reflection.
+
+34
+00:02:54.122 --> 00:02:56.358
+The log lab exports it as Markdown.
+
+35
+00:02:57.958 --> 00:03:11.158
+In real time: TouchDesigner as a VJ stage:
+/tspm/mapeo switches visual worlds
+
+36
+00:03:11.658 --> 00:03:12.978
+5 · Evaluating an instrument or system
+
+37
+00:03:13.058 --> 00:03:16.251
+The NIME community
+discusses how to evaluate
+
+38
+00:03:16.291 --> 00:03:18.822
+systems like yours (Barbosa et al.,
+
+39
+00:03:18.862 --> 00:03:23.377
+2015): does it work reliably?,
+what can be expressed with it?,
+
+40
+00:03:23.417 --> 00:03:26.169
+how does the player or listener feel?,
+
+41
+00:03:26.209 --> 00:03:29.990
+does the sonification let
+you hear what it promises?
+
+42
+00:03:30.030 --> 00:03:33.590
+Include in the log at
+least one test with another
+
+43
+00:03:33.630 --> 00:03:36.275
+person and what you learned from it.
+
+44
+00:03:37.875 --> 00:03:42.482
+In real time: Unity:
+«Constelación» being played;
+
+45
+00:03:42.522 --> 00:03:47.075
+every star and every hit
+sounds in SuperCollider
+
+46
+00:03:47.575 --> 00:03:48.895
+6 · The defense
+
+47
+00:03:48.975 --> 00:03:53.113
+Ten minutes: two to present
+the idea and diagram,
+
+48
+00:03:53.153 --> 00:03:59.083
+four to show the system working live
+(or the video if a device fails),
+
+49
+00:03:59.123 --> 00:04:03.687
+two for mappings and decisions,
+and two for questions.
+
+50
+00:04:03.727 --> 00:04:09.145
+Have plan B ready: the EEG simulator,
+a recorded CSV, the video.
+
+51
+00:04:09.185 --> 00:04:14.983
+A networked system can always fail;
+knowing why is also knowing OSC.
+
+52
+00:04:16.483 --> 00:04:18.883
+To sum up
+
+53
+00:04:19.383 --> 00:04:20.533
+What you saw
+
+54
+00:04:20.583 --> 00:04:23.641
+Three example projects · The node diagram
+
+55
+00:04:23.681 --> 00:04:26.134
+Mappings you can defend · The log
+
+56
+00:04:26.174 --> 00:04:29.800
+Evaluating an instrument
+or system · The defense
+
+57
+00:04:30.400 --> 00:04:32.000
+Product of the week: Integrated
+project, video, log and defense
+
+58
+00:04:32.100 --> 00:04:35.057
+Hand in on Moodle the repository link,
+
+59
+00:04:35.097 --> 00:04:40.421
+the 3–5 min video and the complete
+log (exported from the platform);
+
+60
+00:04:40.461 --> 00:04:42.629
+defend the project in class.
+
+61
+00:04:42.669 --> 00:04:48.860
+On the platform leave the log with at
+least 3 nodes, 2 mappings and all fields.
+
+62
+00:04:48.900 --> 00:04:50.650
+✓ ≥ 3 nodes with name and
+port, and ≥ 2 mappings.
+
+63
+00:04:50.700 --> 00:04:52.865
+✓ Completed fields: titulo, integrantes,
+descripcion, espacio, mapeos, decisiones,
+
+64
+00:04:52.905 --> 00:04:54.250
+pruebas, repositorio,
+video, ia, etica, reflexion.
+
+65
+00:04:54.300 --> 00:04:58.508
+Next video: OSC-P16 · Filling in
+the log and preparing the defence
+
+66
+00:04:59.608 --> 00:05:10.008
+End of the course: let your data sound

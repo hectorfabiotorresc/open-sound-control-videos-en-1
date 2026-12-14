@@ -1,0 +1,327 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+To play is to perform
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E15 · The game as an instrument
+
+3
+00:00:26.300 --> 00:00:27.350
+This week
+
+4
+00:00:27.400 --> 00:00:33.650
+1 · Send game events as OSC from C#
+(UdpClient and the course codec).
+
+5
+00:00:33.700 --> 00:00:40.750
+2 · Receive OSC on a separate thread and
+apply it on the main thread with a queue.
+
+6
+00:00:40.800 --> 00:00:44.650
+3 · Design adaptive audio through
+events, layers and states.
+
+7
+00:00:44.700 --> 00:00:48.950
+4 · Have external variables
+(sensor, EEG) change the game.
+
+8
+00:00:49.000 --> 00:00:56.167
+5 · Test the whole loop with the
+platform's mini-game before Unity.
+
+9
+00:00:56.817 --> 00:00:59.217
+The explanation
+
+10
+00:00:59.617 --> 00:01:00.937
+1 · Sound outside the game
+
+11
+00:01:01.017 --> 00:01:06.336
+Separating the game from the sound
+has advantages: the sound designer
+
+12
+00:01:06.376 --> 00:01:12.239
+works in SC or Pd without touching Unity,
+the same game can sound in several
+
+13
+00:01:12.279 --> 00:01:16.821
+ways and sound can respond to
+things the game doesn't know.
+
+14
+00:01:16.861 --> 00:01:22.609
+It's the idea of audio middleware (FMOD,
+Wwise) taken to an open protocol.
+
+15
+00:01:24.208 --> 00:01:29.653
+In 3D: The course game: every
+star is /tspm/juego/evento;
+
+16
+00:01:29.693 --> 00:01:34.408
+the fog comes from outside
+via /tspm/juego/estado
+
+17
+00:01:34.908 --> 00:01:36.228
+2 · Events and state
+
+18
+00:01:36.308 --> 00:01:42.320
+Two addresses suffice. /tspm/juego/evento
+s f… goes out with the event type and its
+
+19
+00:01:42.360 --> 00:01:47.642
+values: star with the height, hit with
+lives left, level with the number.
+
+20
+00:01:47.682 --> 00:01:51.069
+/tspm/juego/estado s f
+comes in with a variable
+
+21
+00:01:51.109 --> 00:01:53.693
+and its value: fog 0–1, speed, calm.
+
+22
+00:01:53.733 --> 00:01:58.691
+EEG relaxation relabelled as calm
+makes the game slower and quieter.
+
+23
+00:02:00.292 --> 00:02:06.920
+In real time: Unity:
+«Constelación» being played;
+
+24
+00:02:06.960 --> 00:02:13.492
+every star and every hit
+sounds in SuperCollider
+
+25
+00:02:13.992 --> 00:02:15.312
+3 · Sending from C#
+
+26
+00:02:15.392 --> 00:02:16.888
+In Unity you send with
+
+27
+00:02:16.928 --> 00:02:19.820
+System.Net.Sockets.UdpClient and the bytes
+
+28
+00:02:19.860 --> 00:02:21.117
+from the course
+
+29
+00:02:21.157 --> 00:02:25.796
+codec (OscCodec.cs, which passes
+the same vectors as the C++ core).
+
+30
+00:02:25.836 --> 00:02:30.264
+Sending is fast and can be done
+from Update or from a collision.
+
+31
+00:02:30.304 --> 00:02:35.400
+If you prefer a package, extOSC (MIT)
+or OscJack (Unlicense) do the same.
+
+32
+00:02:37.000 --> 00:02:40.587
+In real time: TouchDesigner in real time:
+
+33
+00:02:40.627 --> 00:02:46.200
+every /tspm address that arrives
+lights up in the constellation
+
+34
+00:02:46.700 --> 00:02:48.020
+4 · Receiving without breaking Unity
+
+35
+00:02:48.100 --> 00:02:52.036
+Unity's API can only be
+used from the main thread.
+
+36
+00:02:52.076 --> 00:02:57.524
+UdpClient.Receive blocks, so it's
+read on a separate thread that only
+
+37
+00:02:57.564 --> 00:03:03.011
+decodes and leaves messages in a
+ConcurrentQueue; in Update, the main
+
+38
+00:03:03.051 --> 00:03:07.544
+thread takes messages off the
+queue and changes the game.
+
+39
+00:03:07.584 --> 00:03:10.168
+It's the same pattern as in JUCE:
+
+40
+00:03:10.208 --> 00:03:14.900
+the network never directly
+touches what is drawn or played.
+
+41
+00:03:16.200 --> 00:03:17.520
+5 · Adaptive audio
+
+42
+00:03:17.600 --> 00:03:21.326
+Collins (2008) distinguishes
+interactive audio (responds to the
+
+43
+00:03:21.366 --> 00:03:24.673
+player) and adaptive audio
+(responds to the game state).
+
+44
+00:03:24.713 --> 00:03:28.737
+The classic techniques: horizontal
+re-sequencing (switching sections
+
+45
+00:03:28.777 --> 00:03:32.742
+by level), vertical layering (adding
+or removing tracks by tension)
+
+46
+00:03:32.782 --> 00:03:36.447
+and continuous parameters (the
+filter follows remaining life).
+
+47
+00:03:36.487 --> 00:03:38.400
+With OSC, each one is a message.
+
+48
+00:03:40.000 --> 00:03:49.200
+In real time: IanniX: a rose of packets,
+every petal is a message in time
+
+49
+00:03:49.700 --> 00:03:51.020
+6 · The closed loop
+
+50
+00:03:51.100 --> 00:03:56.226
+With external state, the game becomes
+a system with the body inside:
+
+51
+00:03:56.266 --> 00:04:01.089
+the player plays, the game sounds,
+the sound affects the player,
+
+52
+00:04:01.129 --> 00:04:05.723
+their relaxation (EEG) or movement
+(sensor) changes the game.
+
+53
+00:04:05.763 --> 00:04:07.775
+Design that loop carefully:
+
+54
+00:04:07.815 --> 00:04:12.181
+if calm makes the game easier
+and difficulty removes calm,
+
+55
+00:04:12.221 --> 00:04:15.108
+it can become a self-reinforcing loop.
+
+56
+00:04:16.608 --> 00:04:19.008
+To sum up
+
+57
+00:04:19.508 --> 00:04:20.658
+What you saw
+
+58
+00:04:20.708 --> 00:04:23.741
+Sound outside the game · Events and state
+
+59
+00:04:23.781 --> 00:04:27.487
+Sending from C# · Receiving
+without breaking Unity
+
+60
+00:04:27.527 --> 00:04:29.925
+Adaptive audio · The closed loop
+
+61
+00:04:30.525 --> 00:04:32.125
+Product of the week: Playable
+prototype that sounds over OSC
+
+62
+00:04:32.225 --> 00:04:37.150
+Make a playable prototype in Unity
+(it can start from “Constellation”)
+
+63
+00:04:37.190 --> 00:04:41.690
+whose events sound in SC, Pd or
+Sonic Pi and whose state changes
+
+64
+00:04:41.730 --> 00:04:44.740
+with external OSC (sensor,
+EEG or surface).
+
+65
+00:04:44.780 --> 00:04:47.009
+On the platform emit jump, star,
+
+66
+00:04:47.049 --> 00:04:50.769
+hit and level and receive
+at least 2 state variables.
+
+67
+00:04:50.809 --> 00:04:56.585
+Hand in the project (without Library), the
+receiver and a 2-minute gameplay video.
+
+68
+00:04:56.625 --> 00:05:00.175
+✓ Events salto, estrella, golpe, nivel
+emitted and ≥ 2 state variables received.
+
+69
+00:05:00.225 --> 00:05:04.425
+Next video: OSC-P15 · Constelación:
+Unity + SuperCollider
+
+70
+00:05:05.525 --> 00:05:15.925
+Next: Week 16 · Final project:
+architecture, log and defence

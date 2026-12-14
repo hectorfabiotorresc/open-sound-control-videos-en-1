@@ -1,0 +1,311 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+A mitad del camino
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E08 · Repaso para el parcial
+
+3
+00:00:26.300 --> 00:00:27.350
+En esta semana
+
+4
+00:00:27.400 --> 00:00:34.450
+1 · Construir la cadena datos → Python
+→ OSC → Pd o SC de punta a punta.
+
+5
+00:00:34.500 --> 00:00:39.550
+2 · Diseñar dos sonificaciones distintas
+del mismo conjunto y compararlas.
+
+6
+00:00:39.600 --> 00:00:45.850
+3 · Elegir la polaridad de cada mapeo
+(más dato = ¿más agudo o más grave?).
+
+7
+00:00:45.900 --> 00:00:49.750
+4 · Depurar la cadena con
+monitores en cada tramo.
+
+8
+00:00:49.800 --> 00:00:54.958
+5 · Documentar y justificar
+las decisiones en un informe.
+
+9
+00:00:55.608 --> 00:00:58.008
+La explicación
+
+10
+00:00:58.408 --> 00:00:59.728
+1 · La cadena completa
+
+11
+00:00:59.808 --> 00:01:02.041
+Tres programas, dos tramos de red.
+
+12
+00:01:02.081 --> 00:01:04.247
+El reproductor lee el CSV y envía
+
+13
+00:01:04.287 --> 00:01:07.188
+/tspm/datos/<fuente>/<canal>
+a 57120 o 9000.
+
+14
+00:01:07.228 --> 00:01:09.193
+El receptor mapea y sintetiza.
+
+15
+00:01:09.233 --> 00:01:12.068
+Entre medias, un monitor
+para ver qué pasa.
+
+16
+00:01:12.108 --> 00:01:15.410
+Cada tramo se prueba por
+separado antes de unirlo:
+
+17
+00:01:15.450 --> 00:01:18.151
+primero el reproductor contra el monitor,
+
+18
+00:01:18.191 --> 00:01:21.400
+luego el monitor sustituido
+por el sintetizador.
+
+19
+00:01:23.000 --> 00:01:34.200
+En 3D: El sistema completo: todos los
+nodos alimentan un mismo núcleo de sonido
+
+20
+00:01:34.700 --> 00:01:36.020
+2 · Dos sonificaciones, una pregunta
+
+21
+00:01:36.100 --> 00:01:40.289
+Una sonificación responde una
+pregunta: ¿cuándo llueve más?
+
+22
+00:01:40.329 --> 00:01:43.157
+¿hay estaciones? ¿los sismos se agrupan?
+
+23
+00:01:43.197 --> 00:01:47.458
+Diseña dos versiones que la
+respondan de forma distinta: por
+
+24
+00:01:47.498 --> 00:01:51.758
+ejemplo, una continua (altura
+exponencial) y una por eventos
+
+25
+00:01:51.798 --> 00:01:55.629
+(escala y notas solo cuando
+el dato supera un umbral).
+
+26
+00:01:55.669 --> 00:01:58.608
+Compara cuál deja oír mejor la respuesta.
+
+27
+00:02:00.208 --> 00:02:06.277
+En 3D: Catorce días de clima
+(sintético) como paisaje:
+
+28
+00:02:06.317 --> 00:02:11.408
+cada día se desprende
+como una onda que suena
+
+29
+00:02:11.908 --> 00:02:13.228
+3 · Polaridad y metáfora
+
+30
+00:02:13.308 --> 00:02:17.629
+Walker y Kramer mostraron que
+los oyentes esperan polaridades:
+
+31
+00:02:17.669 --> 00:02:22.905
+más temperatura suele oírse como más
+agudo, pero más tamaño como más grave.
+
+32
+00:02:22.945 --> 00:02:25.367
+El mapeo invertido existe para eso.
+
+33
+00:02:25.407 --> 00:02:28.674
+Elige la polaridad que
+coincide con la metáfora
+
+34
+00:02:28.714 --> 00:02:31.316
+de tu dato y escríbela en el informe.
+
+35
+00:02:32.917 --> 00:02:36.652
+En tiempo real: TouchDesigner:
+
+36
+00:02:36.692 --> 00:02:44.117
+el clima llega por /tspm/datos/clima/*
+y deforma el paisaje
+
+37
+00:02:44.617 --> 00:02:45.937
+4 · Depurar por tramos
+
+38
+00:02:46.017 --> 00:02:49.126
+Si no suena nada,
+no adivines: sigue la señal.
+
+39
+00:02:49.166 --> 00:02:51.179
+¿El reproductor imprime filas?
+
+40
+00:02:51.219 --> 00:02:53.096
+¿El monitor ve los mensajes?
+
+41
+00:02:53.136 --> 00:02:57.203
+¿El receptor imprime lo que
+recibe (OSCFunc.trace, [print])?
+
+42
+00:02:57.243 --> 00:02:58.777
+¿El DSP está encendido?
+
+43
+00:02:58.817 --> 00:03:03.609
+En ese orden, cada pregunta descarta
+la mitad de los errores posibles.
+
+44
+00:03:04.908 --> 00:03:06.228
+5 · Lo que se evalúa
+
+45
+00:03:06.308 --> 00:03:10.945
+La rúbrica tiene cinco partes:
+la cadena funciona de punta a punta;
+
+46
+00:03:10.985 --> 00:03:15.552
+las dos versiones son realmente
+distintas y cada una se justifica;
+
+47
+00:03:15.592 --> 00:03:18.554
+los mapeos usan rangos
+y curvas razonables;
+
+48
+00:03:18.594 --> 00:03:20.927
+el audio está limpio (sin clics ni
+
+49
+00:03:20.967 --> 00:03:23.929
+saturación); y el
+informe documenta fuente,
+
+50
+00:03:23.969 --> 00:03:26.691
+transformación, mapeos y lo que se oye.
+
+51
+00:03:28.292 --> 00:03:30.913
+En 3D: Una red OSC: Pure Data,
+
+52
+00:03:30.953 --> 00:03:34.017
+SuperCollider, JUCE, Python, Unity,
+
+53
+00:03:34.057 --> 00:03:35.613
+Blender,
+
+54
+00:03:35.653 --> 00:03:38.492
+IanniX y TouchDesigner se hablan
+
+55
+00:03:39.192 --> 00:03:41.592
+En resumen
+
+56
+00:03:42.092 --> 00:03:43.242
+Lo que viste
+
+57
+00:03:43.292 --> 00:03:47.057
+La cadena completa · Dos
+sonificaciones, una pregunta
+
+58
+00:03:47.097 --> 00:03:50.001
+Polaridad y metáfora · Depurar por tramos
+
+59
+00:03:50.041 --> 00:03:51.592
+Lo que se evalúa
+
+60
+00:03:52.192 --> 00:03:53.792
+Producto de la semana: Parcial:
+cadena datos → OSC → sonido
+
+61
+00:03:53.892 --> 00:03:57.493
+Entrega en Moodle:
+el CSV y su ficha, el script
+
+62
+00:03:57.533 --> 00:04:00.282
+de Python, el patch de Pd o el .scd,
+
+63
+00:04:00.322 --> 00:04:03.459
+dos audios de 60–120 s y el informe (máx.
+
+64
+00:04:03.499 --> 00:04:04.853
+3 páginas).
+
+65
+00:04:04.893 --> 00:04:11.052
+En la plataforma deja el conjunto cargado
+y reproducido (al menos 300 mensajes).
+
+66
+00:04:11.092 --> 00:04:12.842
+✓ Un conjunto con al menos 150
+filas y 3 columnas numéricas.
+
+67
+00:04:12.892 --> 00:04:14.642
+✓ Reproducir al menos 300 mensajes.
+
+68
+00:04:14.692 --> 00:04:18.883
+Siguiente video: OSC-P08 ·
+Cómo se entrega el parcial
+
+69
+00:04:19.983 --> 00:04:30.383
+Siguiente: Semana 9 · Del
+hilo de red al hilo de audio

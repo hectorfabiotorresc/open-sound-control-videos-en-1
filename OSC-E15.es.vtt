@@ -1,0 +1,353 @@
+WEBVTT
+
+1
+00:00:10.100 --> 00:00:15.800
+Jugar es tocar
+
+2
+00:00:17.100 --> 00:00:25.600
+OSC-E15 · El juego como instrumento
+
+3
+00:00:26.300 --> 00:00:27.350
+En esta semana
+
+4
+00:00:27.400 --> 00:00:33.650
+1 · Enviar eventos del juego como OSC
+desde C# (UdpClient y el códec del curso).
+
+5
+00:00:33.700 --> 00:00:37.676
+2 · Recibir OSC en un
+hilo aparte y aplicarlo
+
+6
+00:00:37.716 --> 00:00:40.750
+en el hilo principal con una cola.
+
+7
+00:00:40.800 --> 00:00:44.650
+3 · Diseñar audio adaptativo
+por eventos, capas y estados.
+
+8
+00:00:44.700 --> 00:00:48.950
+4 · Hacer que variables externas
+(sensor, EEG) cambien el juego.
+
+9
+00:00:49.000 --> 00:00:56.167
+5 · Probar el circuito completo con el
+minijuego de la plataforma antes de Unity.
+
+10
+00:00:56.817 --> 00:00:59.217
+La explicación
+
+11
+00:00:59.617 --> 00:01:00.937
+1 · El sonido fuera del juego
+
+12
+00:01:01.017 --> 00:01:06.394
+Separar el juego del sonido tiene
+ventajas: el diseñador sonoro trabaja
+
+13
+00:01:06.434 --> 00:01:11.811
+en SC o Pd sin tocar Unity, el mismo
+juego puede sonar de varias formas
+
+14
+00:01:11.851 --> 00:01:16.312
+y el sonido puede responder a
+cosas que el juego no conoce.
+
+15
+00:01:16.352 --> 00:01:19.669
+Es la idea de los
+middleware de audio (FMOD,
+
+16
+00:01:19.709 --> 00:01:22.609
+Wwise) llevada a un protocolo abierto.
+
+17
+00:01:24.208 --> 00:01:29.805
+En 3D: El juego del curso: cada
+estrella es /tspm/juego/evento;
+
+18
+00:01:29.845 --> 00:01:34.408
+la niebla llega desde afuera
+por /tspm/juego/estado
+
+19
+00:01:34.908 --> 00:01:36.228
+2 · Eventos y estado
+
+20
+00:01:36.308 --> 00:01:41.607
+Dos direcciones bastan. /tspm/juego/evento
+s f… sale con el tipo de evento y sus
+
+21
+00:01:41.647 --> 00:01:46.545
+valores: estrella con la altura,
+golpe con las vidas, nivel con el número.
+
+22
+00:01:46.585 --> 00:01:49.548
+/tspm/juego/estado s f
+entra con una variable
+
+23
+00:01:49.588 --> 00:01:51.818
+y su valor: niebla 0–1, velocidad,
+
+24
+00:01:51.858 --> 00:01:53.113
+calma.
+
+25
+00:01:53.153 --> 00:01:56.115
+La relajación del EEG
+reetiquetada como calma
+
+26
+00:01:56.155 --> 00:01:58.691
+vuelve el juego más lento y tranquilo.
+
+27
+00:02:00.292 --> 00:02:06.648
+En tiempo real: Unity:
+«Constelación» en juego;
+
+28
+00:02:06.688 --> 00:02:13.492
+cada estrella y cada golpe
+suenan en SuperCollider
+
+29
+00:02:13.992 --> 00:02:15.312
+3 · Enviar desde C#
+
+30
+00:02:15.392 --> 00:02:16.776
+En Unity se envía con
+
+31
+00:02:16.816 --> 00:02:19.760
+System.Net.Sockets.UdpClient
+y los bytes del
+
+32
+00:02:19.800 --> 00:02:21.055
+códec del
+
+33
+00:02:21.095 --> 00:02:25.665
+curso (OscCodec.cs, que pasa los
+mismos vectores que el núcleo C++).
+
+34
+00:02:25.705 --> 00:02:30.275
+Enviar es rápido y se puede hacer
+desde Update o desde una colisión.
+
+35
+00:02:30.315 --> 00:02:35.400
+Si prefieres un paquete, extOSC (MIT)
+u OscJack (Unlicense) hacen lo mismo.
+
+36
+00:02:37.000 --> 00:02:40.866
+En tiempo real:
+TouchDesigner en tiempo real:
+
+37
+00:02:40.906 --> 00:02:46.200
+cada dirección /tspm que llega
+se enciende en la constelación
+
+38
+00:02:46.700 --> 00:02:48.020
+4 · Recibir sin romper Unity
+
+39
+00:02:48.100 --> 00:02:52.617
+La API de Unity solo se puede
+usar desde el hilo principal.
+
+40
+00:02:52.657 --> 00:02:58.100
+Un UdpClient.Receive bloquea, así
+que se lee en un hilo aparte que solo
+
+41
+00:02:58.140 --> 00:03:03.352
+decodifica y deja los mensajes en
+una ConcurrentQueue; en Update, el
+
+42
+00:03:03.392 --> 00:03:08.141
+hilo principal saca los mensajes
+de la cola y cambia el juego.
+
+43
+00:03:08.181 --> 00:03:10.535
+Es el mismo patrón que en JUCE:
+
+44
+00:03:10.575 --> 00:03:14.900
+la red nunca toca directamente
+lo que se dibuja o suena.
+
+45
+00:03:16.200 --> 00:03:17.520
+5 · Audio adaptativo
+
+46
+00:03:17.600 --> 00:03:20.915
+Collins (2008) distingue
+audio interactivo (responde al
+
+47
+00:03:20.955 --> 00:03:24.148
+jugador) y adaptativo
+(responde al estado del juego).
+
+48
+00:03:24.188 --> 00:03:28.356
+Las técnicas clásicas: resecuenciación
+horizontal (cambiar de sección
+
+49
+00:03:28.396 --> 00:03:32.870
+según el nivel), capas verticales
+(sumar o quitar pistas según la tensión)
+
+50
+00:03:32.910 --> 00:03:36.408
+y parámetros continuos (el
+filtro sigue la vida restante).
+
+51
+00:03:36.448 --> 00:03:38.400
+Con OSC, cada una es un mensaje.
+
+52
+00:03:40.000 --> 00:03:44.948
+En tiempo real: IanniX:
+una rosa de paquetes,
+
+53
+00:03:44.988 --> 00:03:49.200
+cada pétalo es un mensaje en el tiempo
+
+54
+00:03:49.700 --> 00:03:51.020
+6 · El circuito cerrado
+
+55
+00:03:51.100 --> 00:03:56.225
+Con estado externo, el juego se vuelve
+un sistema con el cuerpo dentro:
+
+56
+00:03:56.265 --> 00:04:00.736
+el jugador juega, el juego suena,
+el sonido afecta al jugador,
+
+57
+00:04:00.776 --> 00:04:05.174
+su relajación (EEG) o su movimiento
+(sensor) cambia el juego.
+
+58
+00:04:05.214 --> 00:04:07.502
+Diseña ese circuito con cuidado:
+
+59
+00:04:07.542 --> 00:04:12.158
+si la calma hace el juego más
+fácil y la dificultad quita calma,
+
+60
+00:04:12.198 --> 00:04:15.108
+puede volverse un bucle que se refuerza.
+
+61
+00:04:16.608 --> 00:04:19.008
+En resumen
+
+62
+00:04:19.508 --> 00:04:20.658
+Lo que viste
+
+63
+00:04:20.708 --> 00:04:23.939
+El sonido fuera del
+juego · Eventos y estado
+
+64
+00:04:23.979 --> 00:04:27.061
+Enviar desde C# · Recibir sin romper Unity
+
+65
+00:04:27.101 --> 00:04:29.925
+Audio adaptativo · El circuito cerrado
+
+66
+00:04:30.525 --> 00:04:32.125
+Producto de la semana:
+Prototipo jugable que suena por OSC
+
+67
+00:04:32.225 --> 00:04:36.935
+Haz un prototipo jugable en Unity
+(puede partir de «Constelación»)
+
+68
+00:04:36.975 --> 00:04:41.398
+cuyos eventos suenen en SC,
+Pd o Sonic Pi y cuyo estado cambie
+
+69
+00:04:41.438 --> 00:04:44.493
+con OSC externo (sensor,
+EEG o superficie).
+
+70
+00:04:44.533 --> 00:04:47.300
+En la plataforma emite salto, estrella,
+
+71
+00:04:47.340 --> 00:04:51.187
+golpe y nivel y recibe al
+menos 2 variables de estado.
+
+72
+00:04:51.227 --> 00:04:56.585
+Entrega el proyecto (sin Library),
+el receptor y un video de 2 min jugando.
+
+73
+00:04:56.625 --> 00:04:57.980
+✓ Eventos salto, estrella, golpe,
+
+74
+00:04:58.020 --> 00:05:00.175
+nivel emitidos y ≥ 2
+variables de estado recibidas.
+
+75
+00:05:00.225 --> 00:05:04.425
+Siguiente video: OSC-P15 ·
+Constelación: Unity + SuperCollider
+
+76
+00:05:05.525 --> 00:05:15.925
+Siguiente: Semana 16 · Proyecto final:
+arquitectura, bitácora y defensa
